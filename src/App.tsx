@@ -6,17 +6,17 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 
 /*
- * Case studies are password protected on the server, so their code lives in separate files under /cs/.
- * If one can't load (no password yet), reload the address so the server shows its password page.
+ * The Deputy case study is password protected on the server, so its code lives in a separate file under /cs/.
+ * If it can't load (no password yet), show the password screen instead.
  */
 function locked<T extends ComponentType>(load: () => Promise<{ default: T }>) {
   // Locked: the server refuses the case study's code, so show the password screen instead.
   return lazy(() => load().catch(() => ({ default: Lock as unknown as T })))
 }
 const Deputy = locked(() => import('./pages/Deputy'))
-const EdApp = locked(() => import('./pages/EdApp'))
-const ScTraining = locked(() => import('./pages/ScTraining'))
-const DigitalResonance = locked(() => import('./pages/DigitalResonance'))
+const EdApp = lazy(() => import('./pages/EdApp'))
+const ScTraining = lazy(() => import('./pages/ScTraining'))
+const DigitalResonance = lazy(() => import('./pages/DigitalResonance'))
 import ComingSoon from './pages/ComingSoon'
 import Lock from './pages/Lock'
 

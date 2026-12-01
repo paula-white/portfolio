@@ -1,11 +1,11 @@
 import { next, rewrite } from '@vercel/functions'
 
 /*
- * Password lock for the case studies (Vercel Routing Middleware).
- * The homepage stays public. /work/* pages and images, and the case-study code in /cs/*,
+ * Password lock for the Deputy case study (Vercel Routing Middleware).
+ * Everything else is public. The /work/deputy page and images, and its code in /cs/*,
  * are only served once the visitor has entered PORTFOLIO_PASSWORD (set in Vercel → Settings → Environment Variables).
  */
-export const config = { matcher: ['/work/:path*', '/cs/:path*', '/unlock'] }
+export const config = { matcher: ['/work/deputy', '/work/deputy/:path*', '/cs/:path*', '/unlock'] }
 
 const COOKIE = 'pw_cases'
 const MONTH = 60 * 60 * 24 * 30
@@ -26,7 +26,7 @@ function cookieValue(req: Request) {
 
 const safePath = (p: unknown) => {
   const path = typeof p === 'string' ? p.replace(/\/+$/, '') : ''
-  return /^\/work\/[a-z0-9-]+$/.test(path) ? path : '/'
+  return path === '/work/deputy' ? path : '/'
 }
 const isFile = (path: string) => /\.[a-z0-9]+$/i.test(path)
 

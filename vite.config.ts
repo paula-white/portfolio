@@ -1,8 +1,9 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// Case studies are built into /cs/, which the server only serves after the password is entered (see middleware.ts).
-const CASE_STUDIES = ['Deputy', 'EdApp', 'ScTraining', 'DigitalResonance']
+// Password-protected case studies are built into /cs/, which the server only serves after the password is entered (see middleware.ts).
+// Only Deputy is protected; the other case studies are public.
+const CASE_STUDIES = ['Deputy']
 
 export default defineConfig({
   plugins: [react()],
