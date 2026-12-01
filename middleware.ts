@@ -24,7 +24,10 @@ function cookieValue(req: Request) {
   return ''
 }
 
-const safePath = (p: unknown) => (typeof p === 'string' && /^\/work\/[a-z0-9-]+$/.test(p) ? p : '/')
+const safePath = (p: unknown) => {
+  const path = typeof p === 'string' ? p.replace(/\/+$/, '') : ''
+  return /^\/work\/[a-z0-9-]+$/.test(path) ? path : '/'
+}
 const isFile = (path: string) => /\.[a-z0-9]+$/i.test(path)
 
 export default async function middleware(req: Request) {
@@ -33,12 +36,25 @@ export default async function middleware(req: Request) {
   const want = password ? await token(password) : 'locked'
 
   if (url.pathname === '/unlock') {
+    const noStore = { 'Cache-Control': 'no-store' }
+    // GET /unlock?check: is this browser sending the unlock cookie back? (Catches browsers that block cookies.)
+    if (req.method === 'GET' && url.searchParams.has('check')) {
+      return Response.json({ unlocked: !!password && cookieValue(req) === want }, { headers: noStore })
+    }
     if (req.method !== 'POST') return Response.redirect(new URL('/', url), 303)
     const form = await req.formData()
     const to = safePath(form.get('next'))
     const ok = !!password && (await token(String(form.get('password') ?? ''))) === want
-    const headers = new Headers({ Location: ok ? to : `${to}?wrong=1`, 'Cache-Control': 'no-store' })
-    if (ok) headers.append('Set-Cookie', `${COOKIE}=${want}; Path=/; Max-Age=${MONTH}; HttpOnly; Secure; SameSite=Lax`)
+    const cookie = `${COOKIE}=${want}; Path=/; Max-Age=${MONTH}; HttpOnly; Secure; SameSite=Lax`
+    // The lock screen submits with JavaScript and asks for JSON, so it can show errors in place.
+    if ((req.headers.get('accept') ?? '').includes('application/json')) {
+      const headers = new Headers(noStore)
+      if (ok) headers.append('Set-Cookie', cookie)
+      return Response.json({ ok }, { status: ok ? 200 : 401, headers })
+    }
+    // Without JavaScript: a plain form post and redirect.
+    const headers = new Headers({ Location: ok ? to : `${to}?wrong=1`, ...noStore })
+    if (ok) headers.append('Set-Cookie', cookie)
     return new Response(null, { status: 303, headers })
   }
 

@@ -1834,3 +1834,8 @@ html[data-locked] footer { display: none; }
 body .cs.brand .sc-role li { display: flex !important; flex-direction: column; gap: 6px; padding: 18px 0 20px !important; }
 body .cs.brand .sc-role li b { display: block; font-size: 19px !important; }
 body .cs.brand .sc-role li span { font-family: var(--site-text); font-size: 17px; line-height: 1.65; color: color-mix(in srgb, var(--site-ink) 78%, transparent); }
+
+/* Lock screen: busy and error states */
+.lock-form button:disabled { cursor: progress; opacity: .6; }
+.lock-wrong[hidden] { display: none; }
+.lock-wrong { max-width: 34em; line-height: 1.45; }
