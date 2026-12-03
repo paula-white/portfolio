@@ -9,6 +9,7 @@ import BrandPanel from '../components/BrandPanel'
 import DotType from '../components/DotType'
 import Camo from '../components/Camo'
 import SwapLine from '../components/SwapLine'
+import Steps from '../components/Steps'
 import { DeputyLogo } from '../components/DeputyLogo'
 
 /* The project's own logo follows the cursor while you hover its name. */
@@ -77,20 +78,7 @@ export default function Home() {
       <BrandPanel id="about" className="statement-panel" seed={2} solid>
       <div className="statement wrap">
         <SwapLine />
-        <ol className="beats">
-          {[
-            ['Research', 'I start with people. I talk to customers until I understand what they actually need, not just what they ask for.'],
-            ['Design', 'Nothing is accidental. Every detail is considered, every decision intentional.'],
-            ['Build', 'I prototype fast, put it in front of real people, and iterate until it works.'],
-            ['Ship', 'Then I ship it and watch the numbers. If the data says it isn’t working, I go again.'],
-          ].map(([title, line], i) => (
-            <li key={title} className="beat">
-              <span className="beat-no">0{i + 1}</span>
-              <span className="display beat-title">{title}</span>
-              <span className="beat-line">{line}</span>
-            </li>
-          ))}
-        </ol>
+        <Steps />
       </div>
       </BrandPanel>
 
