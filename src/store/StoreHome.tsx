@@ -58,7 +58,7 @@ export default function StoreHome() {
       <section id="skills" className="sx-collection">
         <header className="sx-coll-head">
           <h2 className="sx-coll-title">Many Hats <sup>({SKILLS.length})</sup></h2>
-          <p className="sx-coll-note">Research, design, build, ship.</p>
+          <p className="sx-coll-note">A collection of complementary capabilities.</p>
         </header>
         <ul className="sx-grid">
           {SKILLS.map((s, i) => (
