@@ -13,7 +13,6 @@ export default function HatPage() {
   const [size, setSize] = useState('Scale-up')
   if (!hat) return <div className="sx-pdp"><p className="pdp-crumbs"><Link to="/#skills">Back to Many Hats</Link></p></div>
   const shots = [hat.front, hat.side].filter(Boolean) as string[]
-  const pair = HATS.find((h) => h.slug === hat.pairs)
   const mail = `mailto:paula-white@hotmail.com?subject=${encodeURIComponent(`${hat.name}, ${size} size`)}`
   return (
     <div className="sx-pdp">
@@ -72,21 +71,6 @@ export default function HatPage() {
           </div>
         </aside>
       </div>
-
-      {pair && (
-        <section className="pdp-pair">
-          <h2 className="pdp-more-t">Pairs well with</h2>
-          <Link to={`/hats/${pair.slug}`} className="pdp-pair-card">
-            <span className="pdp-pair-img"><img src={pair.front ?? pair.side} alt="" loading="lazy" /></span>
-            <span className="pdp-pair-txt">
-              <span className="pdp-no">No. 0{HATS.indexOf(pair) + 1}</span>
-              <span className="pdp-pair-name">{pair.name}</span>
-              <span className="pdp-pair-line">{pair.line}</span>
-              <span className="sx-link sx-link-bare">Complete the look</span>
-            </span>
-          </Link>
-        </section>
-      )}
 
       <section className="pdp-more">
         <h2 className="pdp-more-t">The rest of the range</h2>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Cap, Tee, type Colour } from './Garments'
+import type { Colour } from './Garments'
 import { HATS as SKILLS } from './hats'
 
 /*
@@ -101,20 +101,17 @@ export default function StoreHome() {
           <h2 className="sx-coll-title">The Work <sup>({WORK.length})</sup></h2>
           <p className="sx-coll-note">Three case studies and a side project.</p>
         </header>
+        {/* Placeholder tiles until the work has its own garments */}
         <ul className="sx-grid">
           {WORK.map((w) => (
             <li key={w.to}>
-              <Link to={w.to} className="sx-card">
-                <span className="sx-tile">
-                  <Tee colour={w.colour} print={w.print} />
-                  <span className="sx-plus" aria-hidden="true">+</span>
-                </span>
+              <div className="sx-card sx-card-blank" aria-label={`${w.name.replace(' Tee', '')}, coming soon`}>
+                <span className="sx-tile"><span className="sx-soon">Coming soon</span></span>
                 <span className="sx-meta">
-                  <span className="sx-name">{w.name}</span>
+                  <span className="sx-name">{w.name.replace(' Tee', '')}</span>
                   <span className="sx-price">{w.when}</span>
                 </span>
-                <span className="sx-sub">{w.sub}</span>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>

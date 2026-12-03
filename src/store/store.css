@@ -343,3 +343,6 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .pdp-pair-name { font: 400 26px var(--sx-serif); text-transform: uppercase; }
 .pdp-pair-line { font: 400 15px/1.55 var(--sx-sans); color: var(--sx-muted); }
 @media (max-width: 760px) { .pdp-pair-card { grid-template-columns: 1fr; gap: 16px; } }
+/* Blank work tiles, for now */
+.sx-card-blank { cursor: default; }
+.sx-soon { font: 500 11px var(--sx-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sx-muted); }
