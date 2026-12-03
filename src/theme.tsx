@@ -119,6 +119,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Case studies re-brand their header; '--site-*' keeps the portfolio's own look available to the rest of the page.
     for (const [k, v] of Object.entries(vars)) { r.setProperty(k, String(v)); r.setProperty(k.replace('--', '--site-'), String(v)) }
     // Dark palettes get a dark proof bar to match
+    document.documentElement.dataset.pal = look.pal
     if (palette.dark) document.documentElement.dataset.dark = '1'
     else delete document.documentElement.dataset.dark
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', palette.bg)
