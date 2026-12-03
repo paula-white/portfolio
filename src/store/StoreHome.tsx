@@ -80,21 +80,11 @@ export default function StoreHome() {
         </ul>
       </section>
 
-      {/* Product placement: one cap up close, the whole range stacked */}
-      <section className="sx-place">
-        <Link to="/hats/design" className="sx-place-half">
-          <img className="sx-place-solo" src="/caps/design-front.webp" alt="The Design Cap" loading="lazy" />
-          <span className="sx-link sx-link-bare sx-place-label">The Design Cap</span>
-        </Link>
-        <a href="#skills" className="sx-place-half sx-place-stackwrap" aria-label="All four hats">
-          <span className="sx-stack" aria-hidden="true">
-            <img src="/caps/research-side.webp" alt="" loading="lazy" />
-            <img src="/caps/design-side-cut.webp" alt="" loading="lazy" />
-            <img src="/caps/build-side.webp" alt="" loading="lazy" />
-            <img src="/caps/ship-side.webp" alt="" loading="lazy" />
-          </span>
-          <span className="sx-plinth" aria-hidden="true" />
-          <span className="sx-link sx-link-bare sx-place-label">The full range</span>
+      {/* Product placement: the whole range, stacked */}
+      <section className="sx-range">
+        <a href="#skills" className="sx-range-link" aria-label="The full range of hats">
+          <img className="sx-range-img" src="/campaign/all-caps.webp" alt="All four caps stacked on a chrome rack against deep red tiles" loading="lazy" />
+          <span className="sx-link sx-link-bare sx-range-label">The full range</span>
         </a>
       </section>
 
