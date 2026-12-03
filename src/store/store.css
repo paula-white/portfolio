@@ -161,3 +161,5 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 }
 /* Front to side swaps instantly, like a store's product images */
 .sx-photo { transition: none !important; }
+/* Fully sharp: no easing on the hats at all */
+.sx-card-hat .sx-shot, .sx-card-hat .sx-quick { transition: none !important; }
