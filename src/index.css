@@ -1852,52 +1852,43 @@ html:not([data-dark]) .pb-tip { background: color-mix(in srgb, var(--p) 90%, var
 /* Navy is already near black, so its bar is a richer navy rather than a darker one */
 html[data-pal="navymint"] .printbar, html[data-pal="navymint"] .pb-tip { background: #0A1630 !important; }
 
-/* ===== How I work: big numbers, one picture per step ===== */
-.hiw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-top: 28px; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); pointer-events: auto; }
-.hiw-list { display: flex; flex-direction: column; }
-.hiw-step { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: clamp(16px, 2vw, 28px); align-items: start; padding: 14px 0; cursor: pointer; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
-.hiw-step:last-child { border-bottom: 0; }
-.hiw-no { font-size: clamp(56px, 7vw, 104px); line-height: .85; letter-spacing: -0.04em; opacity: .18; transition: opacity .5s cubic-bezier(.22, 1, .36, 1), color .5s; font-variant-numeric: tabular-nums; }
-.hiw-body { display: flex; flex-direction: column; gap: 10px; padding-top: .3em; }
-.hiw-title { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1; opacity: .45; transition: opacity .5s; }
-.hiw-line { display: grid; grid-template-rows: 0fr; opacity: 0; font: 400 var(--fs-body)/1.6 var(--text); max-width: 26em; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1), opacity .5s; overflow: hidden; }
-.hiw-step.is-on .hiw-no { opacity: 1; color: var(--a); }
-.hiw-step.is-on .hiw-title { opacity: 1; }
-.hiw-step.is-on .hiw-line { grid-template-rows: 1fr; opacity: .85; }
-.hiw-step:hover .hiw-no, .hiw-step:hover .hiw-title { opacity: .7; }
-.hiw-step.is-on:hover .hiw-no, .hiw-step.is-on:hover .hiw-title { opacity: 1; }
-.hiw-step:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
-.hiw-timer { position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: currentColor; transform-origin: left; animation: hiw-timer 4.8s linear both; }
-@keyframes hiw-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* ===== How I work: a shop shelf of caps ===== */
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; pointer-events: auto; }
+.shelf-item { display: flex; flex-direction: column; }
+.shelf-tile { all: unset; box-sizing: border-box; position: relative; display: block; aspect-ratio: 4 / 5; background: #F3F3F1; color: #15151A; cursor: pointer; overflow: hidden; }
+.shelf-tile:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+.shelf-no { position: absolute; left: 14px; top: 12px; font: 500 11px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: #15151A; }
+.shelf-plus { position: absolute; right: 14px; bottom: 10px; font: 300 22px/1 var(--ui); color: #15151A; }
+.shelf-pic { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .7s cubic-bezier(.22, 1, .36, 1), opacity .45s; }
+.shelf-quick { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 16px 44px; font: 400 15px/1.5 var(--text); color: #15151A; background: #F3F3F1; transform: translateY(100%); transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+.shelf-item.is-open .shelf-pic { transform: translateY(-16%) scale(.86); }
+.shelf-item.is-open .shelf-quick { transform: none; }
+.shelf-label { display: flex; justify-content: space-between; gap: 12px; padding: 12px 2px 0; }
+.shelf-name { font: 500 15px var(--ui); }
+@media (max-width: 960px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } }
+@media (prefers-reduced-motion: reduce) { .shelf-pic, .shelf-quick { transition: none; } }
 
-.hiw-pic { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--on-p) 7%, var(--p)); }
-.hiw-frame { position: absolute; inset: 0; display: grid; place-items: center; padding: 6%; animation: hiw-in .7s cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes hiw-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
-.sv { width: 100%; height: 100%; overflow: visible; }
-.sv-card { fill: color-mix(in srgb, var(--on-p) 12%, transparent); }
-.sv-line { fill: color-mix(in srgb, var(--on-p) 30%, transparent); }
-.sv-a { fill: var(--a); }
-.sv-on-a { fill: color-mix(in srgb, var(--on-a) 55%, transparent); }
-.sv-guide { stroke: color-mix(in srgb, var(--on-p) 12%, transparent); stroke-width: 1; }
-.sv-stroke { fill: none; stroke: var(--a); stroke-width: 2; stroke-linecap: round; }
-.sv-thick { stroke-width: 3.5; }
-.sv-dash { fill: none; stroke: color-mix(in srgb, var(--on-p) 45%, transparent); stroke-width: 1.5; stroke-dasharray: 5 5; }
-.sv-dash-line { stroke: color-mix(in srgb, var(--on-p) 35%, transparent); stroke-width: 1.2; stroke-dasharray: 4 6; }
-.sv-type { font-family: var(--display); font-weight: var(--dwt); font-size: 150px; letter-spacing: -0.04em; fill: currentColor; }
-.sv-pop { animation: sv-pop .7s cubic-bezier(.22, 1, .36, 1) both; transform-box: fill-box; transform-origin: center; }
-@keyframes sv-pop { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
-.sv-draw { stroke-dasharray: 600; stroke-dashoffset: 600; animation: sv-draw 1.4s cubic-bezier(.65, 0, .35, 1) .2s forwards; }
-@keyframes sv-draw { to { stroke-dashoffset: 0; } }
-.sv-fly { animation: sv-fly 1.2s cubic-bezier(.22, 1, .36, 1) .3s both; }
-@keyframes sv-fly { from { transform: translate(0, 0); } to { transform: translate(-138px, 36px); } }
-.sv-fly-l { animation: sv-fly-l 1.2s cubic-bezier(.22, 1, .36, 1) .5s both; }
-@keyframes sv-fly-l { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(124px, 108px); opacity: 0; } }
-
-@media (max-width: 860px) {
-  .hiw { grid-template-columns: 1fr; }
-  .hiw-pic { order: -1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hiw-frame, .sv-pop, .sv-draw, .sv-fly, .sv-fly-l, .hiw-timer { animation: none !important; }
-  .sv-draw { stroke-dashoffset: 0; }
-}
+/* The caps: a structured six-panel cap, coloured from the palette */
+.cap { width: 92%; height: auto; overflow: visible; }
+.cap { --cap: var(--a); --badge: var(--p); }
+.cap-p { --cap: var(--p); --badge: var(--a); }
+.cap-mid { --cap: color-mix(in srgb, var(--a) 50%, var(--p)); --badge: #F6F4F0; }
+.cap-light { --cap: #ECE7DC; --badge: var(--p); }
+html:not([data-dark]) .cap-a { --cap: var(--a); --badge: var(--p); }
+html:not([data-dark]) .cap-p { --cap: color-mix(in srgb, var(--p) 80%, var(--a)); --badge: var(--a); }
+.cs-base { stop-color: var(--cap); }
+.cs-light { stop-color: color-mix(in srgb, var(--cap) 82%, #FFFFFF); }
+.cs-edge { stop-color: color-mix(in srgb, var(--cap) 72%, #000); }
+.cs-deep { stop-color: color-mix(in srgb, var(--cap) 60%, #000); }
+.cs-shade { stop-color: color-mix(in srgb, var(--cap) 55%, #000); }
+.cap-seam { fill: none; stroke: color-mix(in srgb, var(--cap) 72%, #000); stroke-width: 1.4; }
+.cap-topstitch { fill: none; stroke: color-mix(in srgb, var(--cap) 68%, #000); stroke-width: 1; stroke-dasharray: 2.4 2.2; opacity: .8; }
+.cap-edge { fill: none; stroke: color-mix(in srgb, var(--cap) 50%, #000); stroke-width: 1.2; opacity: .6; }
+.cap-eyelet { fill: color-mix(in srgb, var(--cap) 55%, #000); }
+.cap-button { fill: color-mix(in srgb, var(--cap) 88%, #000); }
+.cap-weave { opacity: .16; mix-blend-mode: multiply; }
+/* Embroidered badge: thick satin thread with a stitched edge */
+.em-ring { fill: none; stroke: var(--badge); stroke-width: 7; }
+.em-line { fill: none; stroke: var(--badge); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.em-fill { fill: var(--badge); stroke: color-mix(in srgb, var(--badge) 70%, #000); stroke-width: 1.2; stroke-dasharray: 1.8 1.6; }
+.em-type { font-family: var(--display); font-weight: 700; font-size: 52px; letter-spacing: -0.04em; fill: var(--badge); }
