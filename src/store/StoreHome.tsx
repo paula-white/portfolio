@@ -82,9 +82,9 @@ export default function StoreHome() {
 
       {/* Product placement: the Design cap up close, the whole range stacked */}
       <section className="sx-place">
-        <Link to="/hats/design" className="sx-place-half">
-          <img className="sx-place-solo" src="/caps/design-front.webp" alt="The Design Cap" loading="lazy" />
-          <span className="sx-link sx-link-bare sx-place-label">The Design Cap</span>
+        <Link to="/hats/design" className="sx-place-half sx-place-photo">
+          <img src="/campaign/design-cap.webp" alt="The Design Cap resting on a tan leather chair beside a coffee" loading="lazy" style={{ objectPosition: '42% 50%' }} />
+          <span className="sx-link sx-link-bare sx-place-label sx-place-label-top">The Design Cap</span>
         </Link>
         <a href="#skills" className="sx-place-half sx-place-photo" aria-label="The full range of hats">
           <img src="/campaign/all-caps.webp" alt="All four caps stacked on a chrome rack against deep red tiles" loading="lazy" />
