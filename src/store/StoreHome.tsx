@@ -30,17 +30,13 @@ export default function StoreHome() {
   return (
     <div className="sx-home">
       {/* Hero: two product shots, one line, one link */}
-      {/* Campaign hero: the Research cap, centre stage */}
-      <section className="sx-camp">
-        <div className="sx-camp-left">
+      {/* Campaign hero: a full-bleed shot, big type left, a quiet link right */}
+      <section className="sx-shoot">
+        <img className="sx-shoot-img" src="/campaign/chair-single.webp" alt="The Research Cap resting on a tan leather chair beside a coffee" />
+        <div className="sx-shoot-copy">
           <h1 className="sx-camp-title">I wear<br />many hats.</h1>
           <p className="sx-camp-part">Collection 01</p>
-        </div>
-        <Link to="/hats/research" className="sx-camp-hat" aria-label="Research Cap">
-          <img src="/caps/research-front.webp" alt="The Research Cap: blue plaid with a neon winged R" />
-        </Link>
-        <div className="sx-camp-right">
-          <a href="#skills" className="sx-link sx-link-bare">Shop the hats</a>
+          <a href="#skills" className="sx-link sx-link-bare sx-shoot-link">Shop the hats</a>
         </div>
       </section>
 
