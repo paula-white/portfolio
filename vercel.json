@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "revamp": false } },
   "rewrites": [{ "source": "/((?!assets/|brand/|.*\\.[a-z0-9]+$).*)", "destination": "/index.html" }],
   "headers": [
     { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
