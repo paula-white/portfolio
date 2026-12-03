@@ -27,8 +27,8 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
 ]
 
 // Campaign hero. Compare options with ?hero=three or ?hero=stack
-const HEROES: Record<string, { src: string; alt: string }> = {
-  three: { src: '/campaign/hero-three.webp', alt: 'The Research, Design and Build caps stacked on a steel shelf against deep red tiles' },
+const HEROES: Record<string, { src: string; alt: string; pos?: string }> = {
+  three: { src: '/campaign/hero-three.webp', pos: '70% 30%', alt: 'The Research, Design and Build caps stacked on a steel shelf against deep red tiles' },
   two: { src: '/campaign/hero-two.webp', alt: 'The Research and Design caps stacked on a steel shelf against deep red tiles' },
   stack: { src: '/campaign/hero.webp', alt: 'All four caps stacked on a chrome rack against deep red tiles' },
 }
@@ -42,7 +42,7 @@ export default function StoreHome() {
       {/* Hero: two product shots, one line, one link */}
       {/* Campaign hero: a full-bleed shot, big type left, a quiet link right */}
       <section className="sx-shoot">
-        <img className="sx-shoot-img" src={HERO.src} alt={HERO.alt} />
+        <img className="sx-shoot-img" src={HERO.src} alt={HERO.alt} style={HERO.pos ? { objectPosition: HERO.pos } : undefined} />
         <div className="sx-shoot-copy">
           <h1 className="sx-camp-title">I wear<br />many hats.</h1>
           <p className="sx-camp-part">Collection 01</p>
