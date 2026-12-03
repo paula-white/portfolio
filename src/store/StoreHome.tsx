@@ -45,8 +45,10 @@ export default function StoreHome() {
       <section className="sx-shoot">
         <img className="sx-shoot-img" src={HERO.src} alt={HERO.alt} style={HERO.pos ? { objectPosition: HERO.pos } : undefined} />
         <div className="sx-shoot-copy">
+          <p className="sx-camp-kicker">Senior product designer</p>
           <h1 className="sx-camp-title">I wear<br />many hats.</h1>
-          <p className="sx-camp-part">Collection 01</p>
+          <p className="sx-camp-line">Design is my discipline. Not my boundary.</p>
+          <p className="sx-camp-part">Collection 01 — A multidisciplinary collection</p>
           <a href="#skills" className="sx-link sx-link-bare sx-shoot-link">Shop the hats</a>
         </div>
       </section>
