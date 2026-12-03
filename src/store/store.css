@@ -256,7 +256,7 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 }
 
 /* Campaign shoot hero: full-bleed photo with type over it */
-.sx-shoot { position: relative; height: min(84svh, 820px); overflow: hidden; background: #2A1410; color: #FFFFFF; }
+.sx-shoot { position: relative; height: min(calc(100svh - 96px), 900px); overflow: hidden; background: #2A1410; color: #FFFFFF; }
 .sx-shoot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 78%; }
 .sx-shoot-copy { position: absolute; left: clamp(20px, 5vw, 80px); top: 30%; display: flex; flex-direction: column; align-items: flex-start; }
 .sx-shoot .sx-camp-title { color: #FFFFFF; font-size: clamp(40px, 5vw, 76px); }
