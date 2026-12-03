@@ -59,34 +59,10 @@ export default function StoreHome() {
         <div className="sx-hero-copy">
           <h1 className="sx-hero-title">I wear many hats.</h1>
           <span className="sx-hero-links">
-            <a href="#work" className="sx-link">Shop the work</a>
             <a href="#skills" className="sx-link">Shop the hats</a>
+            <a href="#work" className="sx-link">Shop the work</a>
           </span>
         </div>
-      </section>
-
-      <section id="work" className="sx-collection">
-        <header className="sx-coll-head">
-          <h2 className="sx-coll-title">The Work <sup>({WORK.length})</sup></h2>
-          <p className="sx-coll-note">Three case studies and a side project.</p>
-        </header>
-        <ul className="sx-grid">
-          {WORK.map((w) => (
-            <li key={w.to}>
-              <Link to={w.to} className="sx-card">
-                <span className="sx-tile">
-                  <Tee colour={w.colour} print={w.print} />
-                  <span className="sx-plus" aria-hidden="true">+</span>
-                </span>
-                <span className="sx-meta">
-                  <span className="sx-name">{w.name}</span>
-                  <span className="sx-price">{w.when}</span>
-                </span>
-                <span className="sx-sub">{w.sub}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="skills" className="sx-collection">
@@ -118,6 +94,30 @@ export default function StoreHome() {
                   <span className="sx-price">No. 0{i + 1}</span>
                 </span>
               </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="work" className="sx-collection">
+        <header className="sx-coll-head">
+          <h2 className="sx-coll-title">The Work <sup>({WORK.length})</sup></h2>
+          <p className="sx-coll-note">Three case studies and a side project.</p>
+        </header>
+        <ul className="sx-grid">
+          {WORK.map((w) => (
+            <li key={w.to}>
+              <Link to={w.to} className="sx-card">
+                <span className="sx-tile">
+                  <Tee colour={w.colour} print={w.print} />
+                  <span className="sx-plus" aria-hidden="true">+</span>
+                </span>
+                <span className="sx-meta">
+                  <span className="sx-name">{w.name}</span>
+                  <span className="sx-price">{w.when}</span>
+                </span>
+                <span className="sx-sub">{w.sub}</span>
+              </Link>
             </li>
           ))}
         </ul>

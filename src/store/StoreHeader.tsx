@@ -14,8 +14,8 @@ export default function StoreHeader() {
       </div>
       <header className="sx-header">
         <nav className="sx-nav sx-nav-left" aria-label="Shop">
-          <Link to="/#work">The Work</Link>
           <Link to="/#skills">Many Hats</Link>
+          <Link to="/#work">The Work</Link>
           <Link to="/#about">About</Link>
         </nav>
         <Link to="/" className="sx-wordmark" aria-label="Paula White, home">PAULA WHITE.</Link>
