@@ -4,6 +4,7 @@ import { ThemeProvider } from './theme'
 import StoreHeader from './store/StoreHeader'
 import StoreFooter from './store/StoreFooter'
 import StoreHome from './store/StoreHome'
+import ProductPage from './store/ProductPage'
 import './store/store.css'
 
 /*
@@ -45,7 +46,7 @@ export default function App() {
             <Route path="/work/deputy" element={preview(<Deputy />)} />
             <Route path="/work/digital-resonance" element={preview(<DigitalResonance />)} />
             <Route path="/work/sc-training" element={preview(<ScTraining />)} />
-            <Route path="/work/edapp" element={preview(<EdApp />)} />
+            <Route path="/work/edapp" element={<ProductPage slug="edapp" />} />
             <Route path="*" element={<ComingSoon title="Lost the thread" line="This page doesn’t exist." />} />
           </Routes>
           </Suspense>
