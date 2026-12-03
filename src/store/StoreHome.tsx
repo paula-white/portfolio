@@ -7,7 +7,7 @@ import { HATS as SKILLS } from './hats'
  * The portfolio as a store, in black and white.
  * Case studies are tees, each printed with the project; skills are caps, each stitched with the skill.
  */
-const WORK: { to: string; name: string; sub: string; when: string; colour: Colour; print: ReactNode }[] = [
+const WORK: { to: string; name: string; sub: string; when: string; colour: Colour; print: ReactNode; front?: string; side?: string }[] = [
   {
     to: '/work/deputy', name: 'Deputy Tee', sub: 'Company-wide pricing change', when: '2024–', colour: 'black',
     print: <g className="px"><text y="0" textAnchor="middle" className="px-big">5→3</text><text y="34" textAnchor="middle" className="px-small">PLANS</text></g>,
@@ -17,7 +17,7 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
     print: <g className="px"><text y="0" textAnchor="middle" className="px-big">2→1</text><text y="34" textAnchor="middle" className="px-small">PLATFORMS</text></g>,
   },
   {
-    to: '/work/edapp', name: 'EdApp Tee', sub: 'Helping learners find what to learn next', when: '2017–22', colour: 'charcoal',
+    to: '/work/edapp', name: 'EdApp Tee', front: '/caps/edapp-front.webp', side: '/caps/edapp-side.webp', sub: 'Helping learners find what to learn next', when: '2017–22', colour: 'charcoal',
     print: <g className="px"><text y="0" textAnchor="middle" className="px-mid">200K+</text><text y="34" textAnchor="middle" className="px-small">LEARNERS A MONTH</text></g>,
   },
   {
@@ -101,19 +101,37 @@ export default function StoreHome() {
           <h2 className="sx-coll-title">The Work <sup>({WORK.length})</sup></h2>
           <p className="sx-coll-note">Three case studies and a side project.</p>
         </header>
-        {/* Placeholder tiles until the work has its own garments */}
+        {/* Each project gets its own cap; the rest are placeholders for now */}
         <ul className="sx-grid">
-          {WORK.map((w) => (
-            <li key={w.to}>
-              <div className="sx-card sx-card-blank" aria-label={`${w.name.replace(' Tee', '')}, coming soon`}>
-                <span className="sx-tile"><span className="sx-soon">Coming soon</span></span>
-                <span className="sx-meta">
-                  <span className="sx-name">{w.name.replace(' Tee', '')}</span>
-                  <span className="sx-price">{w.when}</span>
-                </span>
-              </div>
-            </li>
-          ))}
+          {WORK.map((w) => {
+            const name = w.name.replace(' Tee', '')
+            return (
+              <li key={w.to}>
+                {w.front ? (
+                  <Link to={w.to} className="sx-card">
+                    <span className={`sx-tile ${w.side ? 'has-side' : ''}`}>
+                      <span className="sx-shot">
+                        <img className="sx-photo sx-photo-front" src={w.front} alt={`The ${name} Cap, front`} />
+                        {w.side && <img className="sx-photo sx-photo-side" src={w.side} alt="" loading="lazy" />}
+                      </span>
+                    </span>
+                    <span className="sx-meta sx-meta-stack">
+                      <span className="sx-name">{name}</span>
+                      <span className="sx-price">{w.sub} · {w.when}</span>
+                    </span>
+                  </Link>
+                ) : (
+                  <div className="sx-card sx-card-blank" aria-label={`${name}, coming soon`}>
+                    <span className="sx-tile"><span className="sx-soon">Coming soon</span></span>
+                    <span className="sx-meta sx-meta-stack">
+                      <span className="sx-name">{name}</span>
+                      <span className="sx-price">{w.when}</span>
+                    </span>
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </section>
 

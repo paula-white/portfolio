@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Tee, type Colour } from './Garments'
+import type { Colour } from './Garments'
 
 /*
  * A case study as a product page: images down the left, the details on the right.
@@ -13,12 +13,12 @@ type Product = {
   story: ReactNode
   worked: string[]
   reviews: string[]
-  images: { src: string; alt: string; kind?: 'phone' }[]
+  images: { src: string; alt: string; kind?: 'phone' | 'cap' }[]
 }
 
 export const PRODUCTS: Record<string, Product> = {
   edapp: {
-    slug: 'edapp', name: 'EdApp Tee', when: '2017–22', sub: 'Helping learners find what to learn next', colour: 'charcoal', colourName: 'Charcoal',
+    slug: 'edapp', name: 'The EdApp Cap', when: '2017–22', sub: 'Helping learners find what to learn next', colour: 'charcoal', colourName: 'Washed denim, light blue embroidery',
     print: <g className="px"><text y="0" textAnchor="middle" className="px-mid">200K+</text><text y="34" textAnchor="middle" className="px-small">LEARNERS A MONTH</text></g>,
     facts: [
       ['Role', 'Senior product designer, sole mobile designer for five years'],
@@ -46,6 +46,8 @@ export const PRODUCTS: Record<string, Product> = {
       'It’s great. Logical and uncluttered. Good overview. I like the look and feel.',
     ],
     images: [
+      { src: '/caps/edapp-front.webp', alt: 'The EdApp Cap, front', kind: 'cap' },
+      { src: '/caps/edapp-side.webp', alt: 'The EdApp Cap, side', kind: 'cap' },
       { src: '/work/edapp/after.webp', alt: 'The new homescreen: in progress, up next and completed rows', kind: 'phone' },
       { src: '/work/edapp/before.webp', alt: 'The old homescreen: one long list, three courses at a time', kind: 'phone' },
       { src: '/work/edapp/screen-1.webp', alt: 'The new Training homescreen with paths and up next', kind: 'phone' },
@@ -77,9 +79,8 @@ export default function ProductPage({ slug }: { slug: string }) {
       </nav>
       <div className="pdp">
         <div className="pdp-gallery">
-          <figure className="pdp-shot pdp-shot-hero"><Tee colour={p.colour} print={p.print} /></figure>
           {p.images.map((im) => (
-            <figure key={im.src} className={`pdp-shot ${im.kind === 'phone' ? 'is-phone' : ''}`}>
+            <figure key={im.src} className={`pdp-shot ${im.kind === 'phone' ? 'is-phone' : ''} ${im.kind === 'cap' ? 'pdp-shot-capwide' : ''}`}>
               <img src={im.src} alt={im.alt} loading="lazy" />
             </figure>
           ))}
@@ -95,7 +96,7 @@ export default function ProductPage({ slug }: { slug: string }) {
             {p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
 
-          <a className="pdp-cta" href={`mailto:paula-white@hotmail.com?subject=${encodeURIComponent(`About ${p.name.replace(' Tee', '')}`)}`}>Ask me about this project</a>
+          <a className="pdp-cta" href={`mailto:paula-white@hotmail.com?subject=${encodeURIComponent(`About ${p.name.replace(/^The | Cap$/g, '')}`)}`}>Ask me about this project</a>
           <p className="pdp-note">Full walkthrough available on request.</p>
 
           <div className="pdp-panels">

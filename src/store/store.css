@@ -349,3 +349,6 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 /* Hat cards: style line sits under the name */
 .sx-meta-stack { flex-direction: column; gap: 3px; }
 .sx-meta-stack .sx-price { color: var(--sx-muted); font-size: 12px; }
+/* Cap shots on a work product page: full width, like the hat pages */
+.pdp-shot-capwide { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.pdp-shot-capwide img { max-width: 78% !important; max-height: 80% !important; }
