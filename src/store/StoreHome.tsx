@@ -9,7 +9,7 @@ import { HATS as SKILLS } from './hats'
  */
 const WORK: { to: string; name: string; sub: string; when: string; colour: Colour; print: ReactNode; front?: string; side?: string }[] = [
   {
-    to: '/work/deputy', name: 'Deputy Tee', sub: 'Company-wide pricing change', when: '2024–', colour: 'black',
+    to: '/work/deputy', name: 'Deputy Tee', sub: 'Company-wide pricing change', when: '2024–Present', colour: 'black',
     print: <g className="px"><text y="0" textAnchor="middle" className="px-big">5→3</text><text y="34" textAnchor="middle" className="px-small">PLANS</text></g>,
   },
   {
@@ -21,7 +21,7 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
     print: <g className="px"><text y="0" textAnchor="middle" className="px-mid">200K+</text><text y="34" textAnchor="middle" className="px-small">LEARNERS A MONTH</text></g>,
   },
   {
-    to: '/work/digital-resonance', name: 'Digital Resonance Tee', sub: 'Side project · a calm guide after a death', when: '2025–', colour: 'ecru',
+    to: '/work/digital-resonance', name: 'Digital Resonance Tee', sub: 'Side project · a calm guide after a death', when: '2025–Present', colour: 'ecru',
     print: <g className="px"><path d="M0 22 C -60 -14, -44 -62, 0 -34 C 44 -62, 60 -14, 0 22 Z" className="px-line" /><text y="54" textAnchor="middle" className="px-small">DIGITAL RESONANCE</text></g>,
   },
 ]
@@ -104,20 +104,20 @@ export default function StoreHome() {
         {/* Each project gets its own cap; the rest are placeholders for now */}
         <ul className="sx-grid">
           {WORK.map((w) => {
-            const name = w.name.replace(' Tee', '')
+            const name = `The ${w.name.replace(' Tee', '')} Cap`
             return (
               <li key={w.to}>
                 {w.front ? (
                   <Link to={w.to} className="sx-card">
                     <span className={`sx-tile ${w.side ? 'has-side' : ''}`}>
                       <span className="sx-shot">
-                        <img className="sx-photo sx-photo-front" src={w.front} alt={`The ${name} Cap, front`} />
+                        <img className="sx-photo sx-photo-front" src={w.front} alt={`${name}, front`} />
                         {w.side && <img className="sx-photo sx-photo-side" src={w.side} alt="" loading="lazy" />}
                       </span>
                     </span>
                     <span className="sx-meta sx-meta-stack">
                       <span className="sx-name">{name}</span>
-                      <span className="sx-price">{w.sub} · {w.when}</span>
+                      <span className="sx-price">{w.when} / Collection 001</span>
                     </span>
                   </Link>
                 ) : (
@@ -125,7 +125,7 @@ export default function StoreHome() {
                     <span className="sx-tile"><span className="sx-soon">Coming soon</span></span>
                     <span className="sx-meta sx-meta-stack">
                       <span className="sx-name">{name}</span>
-                      <span className="sx-price">{w.when}</span>
+                      <span className="sx-price">{w.when} / Collection 001</span>
                     </span>
                   </div>
                 )}
