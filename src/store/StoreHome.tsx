@@ -26,15 +26,17 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
   },
 ]
 
-// Campaign hero. Compare options with ?hero=two, ?hero=three or ?hero=stack
-const HEROES: Record<string, { src: string; alt: string; pos?: string }> = {
-  plain: { src: '/campaign/hero-main.webp', alt: 'The Research and Design caps stacked on a chrome rack against a deep red wall' },
+// Campaign hero. Compare options with ?hero=chrome, ?hero=main, ?hero=two, ?hero=three or ?hero=stack
+const HEROES: Record<string, { src: string; alt: string; pos?: string; dark?: boolean }> = {
+  tiled: { src: '/campaign/hero-tiled-red.webp', pos: '70% 80%', alt: 'The Research and Design caps stacked on a red tiled ledge against a deep red wall' },
+  chrome: { src: '/campaign/hero-tiled-chrome.webp', pos: '70% 80%', dark: true, alt: 'The Research and Design caps stacked on a red tiled ledge against brushed chrome' },
+  main: { src: '/campaign/hero-main.webp', alt: 'The Research and Design caps stacked on a chrome rack against a deep red wall' },
   three: { src: '/campaign/hero-three.webp', pos: '70% 30%', alt: 'The Research, Design and Build caps stacked on a steel shelf against deep red tiles' },
   two: { src: '/campaign/hero-two.webp', alt: 'The Research and Design caps stacked on a steel shelf against deep red tiles' },
   stack: { src: '/campaign/hero.webp', alt: 'All four caps stacked on a chrome rack against deep red tiles' },
 }
 const HERO = (() => {
-  try { return HEROES[new URLSearchParams(window.location.search).get('hero') ?? ''] ?? HEROES.plain } catch { return HEROES.plain }
+  try { return HEROES[new URLSearchParams(window.location.search).get('hero') ?? ''] ?? HEROES.tiled } catch { return HEROES.tiled }
 })()
 
 export default function StoreHome() {
@@ -42,7 +44,7 @@ export default function StoreHome() {
     <div className="sx-home">
       {/* Hero: two product shots, one line, one link */}
       {/* Campaign hero: a full-bleed shot, big type left, a quiet link right */}
-      <section className="sx-shoot">
+      <section className={`sx-shoot ${HERO.dark ? 'is-dark-type' : ''}`}>
         <img className="sx-shoot-img" src={HERO.src} alt={HERO.alt} style={HERO.pos ? { objectPosition: HERO.pos } : undefined} />
         <div className="sx-shoot-copy">
           <p className="sx-camp-kicker">Senior product designer</p>

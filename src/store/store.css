@@ -278,3 +278,7 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .sx-camp-kicker { margin: 0 0 16px; font: 600 12px var(--sx-sans); letter-spacing: .16em; text-transform: uppercase; }
 .sx-camp-line { margin: 18px 0 0; font: 400 clamp(18px, 1.6vw, 22px)/1.35 var(--sx-serif); }
 .sx-shoot .sx-camp-part { margin-top: 18px; }
+/* Light photos (brushed chrome) take black type */
+.sx-shoot.is-dark-type { color: var(--sx-ink); }
+.sx-shoot.is-dark-type .sx-camp-title { color: var(--sx-ink); }
+.sx-shoot.is-dark-type .sx-shoot-link { color: var(--sx-ink) !important; }
