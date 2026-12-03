@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 
 /* Announcement ticker, then the header: links on the left, the wordmark on the right.
    On the homepage it sits transparent over the hero, then turns solid once you scroll. */
-const TICKER = ['Product designer · Sydney, Australia', 'Ten years in product', 'Four case studies, one side project', 'Résumé: free download']
+const TICKER = ['Customer obsessed. Commercially minded.', 'Premium craft. Practical thinking.', 'From discovery to production', 'Thinks big. Designs intentionally.', 'Made to make things better.']
 
 export default function StoreHeader() {
   const run = [...TICKER, ...TICKER]
