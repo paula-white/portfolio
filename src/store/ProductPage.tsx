@@ -56,7 +56,7 @@ export const PRODUCTS: Record<string, Product> = {
   },
 }
 
-function Panel({ title, children, open = false }: { title: string; children: ReactNode; open?: boolean }) {
+export function Panel({ title, children, open = false }: { title: string; children: ReactNode; open?: boolean }) {
   const [on, setOn] = useState(open)
   return (
     <div className={`pp-panel-x ${on ? 'is-on' : ''}`}>

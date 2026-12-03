@@ -317,3 +317,29 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 }
 /* Ticker runs left to right */
 .sx-ticker-track { animation-direction: reverse; }
+
+/* Hat page: retail details */
+.pdp-price { margin-top: 10px; }
+.pdp-label-v { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--sx-muted); }
+.pdp-swatches { display: flex; gap: 6px; }
+.pdp-swatch { width: 56px; height: 56px; background: var(--sx-tile); display: grid; place-items: center; outline: 1px solid transparent; outline-offset: 2px; }
+.pdp-swatch img { width: 82%; height: 82%; object-fit: contain; }
+.pdp-swatch.is-on, .pdp-swatch:hover { outline-color: var(--sx-ink); }
+.pdp-sizes { display: flex; gap: 6px; }
+.pdp-size { flex: 1; padding: 12px 8px; border: 1px solid var(--sx-line); background: var(--sx-paper); color: var(--sx-ink); font: 500 12px var(--sx-sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.pdp-size.is-on { border-color: var(--sx-ink); }
+.pdp-size:hover { border-color: var(--sx-ink); }
+.pdp-stock { margin: 12px 0 0; font: 400 12px var(--sx-sans); color: var(--sx-muted); }
+.pdp-stock span { color: var(--sx-ink); margin-right: 4px; font-size: 9px; vertical-align: 1px; }
+.pdp-worn { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pdp-worn li { display: grid; gap: 3px; }
+.pdp-worn-t { font-weight: 600; }
+.pdp-worn-t:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pdp-pair { margin-top: 72px; }
+.pdp-pair-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.pdp-pair-img { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--sx-tile); }
+.pdp-pair-img img { width: 62%; height: 80%; object-fit: contain; }
+.pdp-pair-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 30em; }
+.pdp-pair-name { font: 400 26px var(--sx-serif); text-transform: uppercase; }
+.pdp-pair-line { font: 400 15px/1.55 var(--sx-sans); color: var(--sx-muted); }
+@media (max-width: 760px) { .pdp-pair-card { grid-template-columns: 1fr; gap: 16px; } }
