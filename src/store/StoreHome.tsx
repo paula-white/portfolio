@@ -26,14 +26,14 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
   },
 ]
 
-// Campaign hero. Compare options with ?hero=two or ?hero=stack
+// Campaign hero. Compare options with ?hero=three or ?hero=stack
 const HEROES: Record<string, { src: string; alt: string }> = {
   three: { src: '/campaign/hero-three.webp', alt: 'The Research, Design and Build caps stacked on a steel shelf against deep red tiles' },
   two: { src: '/campaign/hero-two.webp', alt: 'The Research and Design caps stacked on a steel shelf against deep red tiles' },
   stack: { src: '/campaign/hero.webp', alt: 'All four caps stacked on a chrome rack against deep red tiles' },
 }
 const HERO = (() => {
-  try { return HEROES[new URLSearchParams(window.location.search).get('hero') ?? ''] ?? HEROES.three } catch { return HEROES.three }
+  try { return HEROES[new URLSearchParams(window.location.search).get('hero') ?? ''] ?? HEROES.two } catch { return HEROES.two }
 })()
 
 export default function StoreHome() {
