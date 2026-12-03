@@ -32,7 +32,7 @@ export default function StoreHome() {
       {/* Hero: two product shots, one line, one link */}
       {/* Campaign hero: a full-bleed shot, big type left, a quiet link right */}
       <section className="sx-shoot">
-        <img className="sx-shoot-img" src="/campaign/chair-single.webp" alt="The Research Cap resting on a tan leather chair beside a coffee" />
+        <img className="sx-shoot-img" src="/campaign/hero.webp" alt="All four caps stacked on a chrome rack against deep red tiles" />
         <div className="sx-shoot-copy">
           <h1 className="sx-camp-title">I wear<br />many hats.</h1>
           <p className="sx-camp-part">Collection 01</p>

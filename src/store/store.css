@@ -257,12 +257,12 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 
 /* Campaign shoot hero: full-bleed photo with type over it */
 .sx-shoot { position: relative; height: min(92svh, 900px); overflow: hidden; background: #2A1410; color: #FFFFFF; }
-.sx-shoot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.sx-shoot-copy { position: absolute; left: clamp(20px, 5vw, 80px); top: 22%; display: flex; flex-direction: column; align-items: flex-start; }
-.sx-shoot .sx-camp-title { color: #FFFFFF; }
+.sx-shoot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.sx-shoot-copy { position: absolute; left: clamp(20px, 5vw, 80px); top: 30%; display: flex; flex-direction: column; align-items: flex-start; }
+.sx-shoot .sx-camp-title { color: #FFFFFF; font-size: clamp(40px, 5vw, 76px); }
 .sx-shoot-link { margin-top: 28px; color: #FFFFFF !important; }
 @media (max-width: 760px) {
-  .sx-shoot { height: 78svh; }
-  .sx-shoot-img { object-position: 38% 50%; }
-  .sx-shoot-copy { top: 9%; }
+  .sx-shoot { height: auto; background: #4A0E0C; }
+  .sx-shoot-img { position: relative; display: block; height: auto; aspect-ratio: 4 / 5; object-position: 50% 0%; }
+  .sx-shoot-copy { position: static; padding: 28px 16px 36px; }
 }
