@@ -303,3 +303,15 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
   .sx-header .sx-nav a { padding: 12px 0; font-size: 14px; border-bottom: 1px solid var(--sx-line); }
   .sx-header.is-menu { background: var(--sx-paper); color: var(--sx-ink); }
 }
+/* Name and section links on the left, résumé and contact on the right */
+.sx-header { grid-template-columns: 1fr auto; }
+.sx-head-left { display: flex; align-items: center; gap: 40px; }
+.sx-head-left .sx-wordmark { font-size: 18px; margin-right: 0; }
+.sx-nav-end { justify-content: flex-end; }
+.sx-nav-mobile { display: none; }
+@media (max-width: 760px) {
+  .sx-head-left { gap: 0; }
+  .sx-nav-end { display: none !important; }
+  .sx-menu-btn { justify-self: end; }
+  .sx-nav-mobile { display: block; }
+}
