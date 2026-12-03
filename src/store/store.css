@@ -346,3 +346,6 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 /* Blank work tiles, for now */
 .sx-card-blank { cursor: default; }
 .sx-soon { font: 500 11px var(--sx-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sx-muted); }
+/* Hat cards: style line sits under the name */
+.sx-meta-stack { flex-direction: column; gap: 3px; }
+.sx-meta-stack .sx-price { color: var(--sx-muted); font-size: 12px; }

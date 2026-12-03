@@ -74,7 +74,7 @@ export default function StoreHome() {
                     ) : <Cap colour={s.colour} badge={s.badge} />}
                   </span>
                 </span>
-                <span className="sx-meta">
+                <span className="sx-meta sx-meta-stack">
                   <span className="sx-name">{s.name}</span>
                   <span className="sx-price">Style 0{i + 1} / Collection 001</span>
                 </span>

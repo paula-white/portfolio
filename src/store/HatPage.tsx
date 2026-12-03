@@ -84,7 +84,7 @@ export default function HatPage() {
                     {h.front && h.side && <img className="sx-photo sx-photo-side" src={h.side} alt="" loading="lazy" />}
                   </span>
                 </span>
-                <span className="sx-meta"><span className="sx-name">{h.name}</span><span className="sx-price">Style 0{HATS.indexOf(h) + 1} / Collection 001</span></span>
+                <span className="sx-meta sx-meta-stack"><span className="sx-name">{h.name}</span><span className="sx-price">Style 0{HATS.indexOf(h) + 1} / Collection 001</span></span>
               </Link>
             </li>
           ))}
