@@ -140,3 +140,17 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 }
 .sx-hero-mid { background: #E9E9E7; }
 .sx-hero-photo { width: 62%; max-height: 72%; object-fit: contain; }
+
+/* Hats are for looking at, not clicking: hover shows the side view and what the skill means */
+.sx-card-hat { cursor: default; }
+.sx-hat-line { display: none; }
+@media (hover: hover) {
+  .sx-card-hat:hover .sx-shot { transform: translateY(-16%) scale(.86); }
+  .sx-card-hat:hover .sx-quick { transform: none; }
+  .sx-card-hat:hover .sx-name { text-decoration: none; }
+}
+/* Touch screens: no hover, so the line sits under the name */
+@media (hover: none) {
+  .sx-card-hat .sx-quick { display: none; }
+  .sx-hat-line { display: block; }
+}

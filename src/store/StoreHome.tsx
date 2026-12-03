@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Cap, Tee, type Colour } from './Garments'
 
@@ -49,7 +49,6 @@ const SKILLS: { name: string; line: string; colour: Colour; badge: ReactNode; fr
 ]
 
 export default function StoreHome() {
-  const [quick, setQuick] = useState<number | null>(null)
   return (
     <div className="sx-home">
       {/* Hero: two product shots, one line, one link */}
@@ -72,11 +71,8 @@ export default function StoreHome() {
         </header>
         <ul className="sx-grid">
           {SKILLS.map((s, i) => (
-            <li key={s.name} className={quick === i ? 'is-quick' : ''}>
-              <button
-                type="button" className="sx-card" aria-expanded={quick === i}
-                onClick={() => setQuick(quick === i ? null : i)}
-              >
+            <li key={s.name}>
+              <div className="sx-card sx-card-hat">
                 <span className={`sx-tile ${s.front && s.side ? 'has-side' : ''}`}>
                   <span className="sx-shot">
                     {s.front || s.side ? (
@@ -87,13 +83,13 @@ export default function StoreHome() {
                     ) : <Cap colour={s.colour} badge={s.badge} />}
                   </span>
                   <span className="sx-quick">{s.line}</span>
-                  <span className="sx-plus" aria-hidden="true">{quick === i ? '–' : '+'}</span>
                 </span>
                 <span className="sx-meta">
                   <span className="sx-name">{s.name}</span>
                   <span className="sx-price">No. 0{i + 1}</span>
                 </span>
-              </button>
+                <span className="sx-sub sx-hat-line">{s.line}</span>
+              </div>
             </li>
           ))}
         </ul>
