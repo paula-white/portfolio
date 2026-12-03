@@ -222,3 +222,35 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .pdp-more-t { margin: 0 0 20px; font: 400 24px var(--sx-serif); text-transform: uppercase; }
 .pdp-more .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .pdp-more .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Campaign hero: big type left, the cap centre stage, a quiet link right */
+.sx-camp { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: min(86svh, 800px); padding: 0 clamp(20px, 5vw, 80px); background: #F2F2F2; overflow: hidden; }
+.sx-camp-title { margin: 0; font: 800 clamp(44px, 6.4vw, 104px)/.9 var(--sx-sans); letter-spacing: -0.035em; text-transform: uppercase; }
+.sx-camp-part { margin: 14px 0 0; font: 600 12px var(--sx-sans); letter-spacing: .16em; text-transform: uppercase; }
+.sx-camp-hat { display: block; width: min(44vw, 620px); }
+.sx-camp-hat img { display: block; width: 100%; height: auto; }
+.sx-camp-right { justify-self: end; }
+.sx-link-bare { background: transparent !important; padding: 0 0 3px !important; }
+
+/* Product placement: one cap up close, the range stacked on a plinth */
+.sx-place { display: grid; grid-template-columns: 1fr 1fr; margin-top: 72px; }
+.sx-place-half { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: #F2F2F2; overflow: hidden; }
+.sx-place-half + .sx-place-half { background: #E8E8E8; }
+.sx-place-solo { width: 70%; height: auto; }
+.sx-place-label { position: absolute; left: 28px; bottom: 24px; }
+.sx-place-stackwrap { align-content: end; padding-bottom: 18%; }
+.sx-stack { position: relative; z-index: 1; display: flex; flex-direction: column-reverse; align-items: center; width: 46%; }
+.sx-stack img { display: block; width: 100%; height: auto; margin-bottom: -27%; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .2)); }
+.sx-stack img:first-child { margin-bottom: 0; }
+.sx-stack img:nth-child(1) { transform: scaleX(-1) rotate(2deg) translateX(3%); }
+.sx-stack img:nth-child(2) { transform: rotate(1.5deg) translateX(2%); }
+.sx-stack img:nth-child(3) { transform: rotate(-1deg) translateX(-1%); }
+.sx-stack img:nth-child(4) { transform: rotate(2deg) translateX(3%); }
+.sx-plinth { position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: #DADADA; border-top: 1px solid #CFCFCF; }
+
+@media (max-width: 760px) {
+  .sx-camp { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 20px; padding: 48px 16px; min-height: 0; }
+  .sx-camp-hat { width: 84vw; }
+  .sx-camp-right { justify-self: center; }
+  .sx-place { grid-template-columns: 1fr; }
+}

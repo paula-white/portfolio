@@ -30,15 +30,17 @@ export default function StoreHome() {
   return (
     <div className="sx-home">
       {/* Hero: two product shots, one line, one link */}
-      <section className="sx-hero">
-        <div className="sx-hero-half"><Tee colour="black" print={WORK[0].print} /></div>
-        <div className="sx-hero-half sx-hero-mid"><img className="sx-hero-photo" src="/caps/design-front.webp" alt="" /></div>
-        <div className="sx-hero-copy">
-          <h1 className="sx-hero-title">I wear many hats.</h1>
-          <span className="sx-hero-links">
-            <a href="#skills" className="sx-link">Shop the hats</a>
-            <a href="#work" className="sx-link">Shop the work</a>
-          </span>
+      {/* Campaign hero: the Research cap, centre stage */}
+      <section className="sx-camp">
+        <div className="sx-camp-left">
+          <h1 className="sx-camp-title">I wear<br />many hats.</h1>
+          <p className="sx-camp-part">Collection 01</p>
+        </div>
+        <Link to="/hats/research" className="sx-camp-hat" aria-label="Research Cap">
+          <img src="/caps/research-front.webp" alt="The Research Cap: blue plaid with a neon winged R" />
+        </Link>
+        <div className="sx-camp-right">
+          <a href="#skills" className="sx-link sx-link-bare">Shop the hats</a>
         </div>
       </section>
 
@@ -69,6 +71,24 @@ export default function StoreHome() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Product placement: one cap up close, the whole range stacked */}
+      <section className="sx-place">
+        <Link to="/hats/design" className="sx-place-half">
+          <img className="sx-place-solo" src="/caps/design-front.webp" alt="The Design Cap" loading="lazy" />
+          <span className="sx-link sx-link-bare sx-place-label">The Design Cap</span>
+        </Link>
+        <a href="#skills" className="sx-place-half sx-place-stackwrap" aria-label="All four hats">
+          <span className="sx-stack" aria-hidden="true">
+            <img src="/caps/research-side.webp" alt="" loading="lazy" />
+            <img src="/caps/design-side-cut.webp" alt="" loading="lazy" />
+            <img src="/caps/build-side.webp" alt="" loading="lazy" />
+            <img src="/caps/ship-side.webp" alt="" loading="lazy" />
+          </span>
+          <span className="sx-plinth" aria-hidden="true" />
+          <span className="sx-link sx-link-bare sx-place-label">The full range</span>
+        </a>
       </section>
 
       <section id="work" className="sx-collection">
