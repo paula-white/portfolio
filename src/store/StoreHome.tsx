@@ -50,7 +50,7 @@ export default function StoreHome() {
           <p className="sx-camp-kicker">Senior product designer</p>
           <h1 className="sx-camp-title">I wear<br />many hats.</h1>
           <p className="sx-camp-line">Design is my discipline. Not my boundary.</p>
-          <p className="sx-camp-part">Collection 01 — A multidisciplinary collection</p>
+          <p className="sx-camp-part">001 — A multidisciplinary collection</p>
           <a href="#skills" className="sx-link sx-link-bare sx-shoot-link">Shop the hats</a>
         </div>
       </section>
