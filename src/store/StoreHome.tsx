@@ -28,7 +28,7 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
 
 // Campaign hero. Compare options with ?hero=two, ?hero=three or ?hero=stack
 const HEROES: Record<string, { src: string; alt: string; pos?: string }> = {
-  plain: { src: '/campaign/hero2.webp', alt: 'The Research and Design caps stacked on a steel shelf against a deep red wall' },
+  plain: { src: '/campaign/hero-main.webp', alt: 'The Research and Design caps stacked on a chrome rack against a deep red wall' },
   three: { src: '/campaign/hero-three.webp', pos: '70% 30%', alt: 'The Research, Design and Build caps stacked on a steel shelf against deep red tiles' },
   two: { src: '/campaign/hero-two.webp', alt: 'The Research and Design caps stacked on a steel shelf against deep red tiles' },
   stack: { src: '/campaign/hero.webp', alt: 'All four caps stacked on a chrome rack against deep red tiles' },
