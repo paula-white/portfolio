@@ -262,7 +262,7 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .sx-shoot .sx-camp-title { color: #FFFFFF; font-size: clamp(40px, 5vw, 76px); }
 .sx-shoot-link { margin-top: 28px; color: #FFFFFF !important; }
 @media (max-width: 760px) {
-  .sx-shoot { height: auto; background: #4A0E0C; }
+  .sx-shoot { height: auto; background: #4C191A; }
   .sx-shoot-img { position: relative; display: block; height: auto; aspect-ratio: 4 / 5; object-position: 72% 50%; }
   .sx-shoot-copy { position: static; padding: 28px 16px 36px; }
 }
