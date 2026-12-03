@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, type ComponentType, type ReactElement } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './theme'
-import Nav from './components/Nav'
-import Footer from './components/Footer'
-import Home from './pages/Home'
+import StoreHeader from './store/StoreHeader'
+import StoreFooter from './store/StoreFooter'
+import StoreHome from './store/StoreHome'
+import './store/store.css'
 
 /*
  * The Deputy case study is password protected on the server, so its code lives in a separate file under /cs/.
@@ -35,12 +36,12 @@ export default function App() {
   return (
     <ThemeProvider>
       <ScrollToTop />
-      <div className="page">
-        <Nav />
+      <div className="page sx">
+        <StoreHeader />
         <main>
           <Suspense fallback={<div className="cs-loading" />}>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<StoreHome />} />
             <Route path="/work/deputy" element={preview(<Deputy />)} />
             <Route path="/work/digital-resonance" element={preview(<DigitalResonance />)} />
             <Route path="/work/sc-training" element={preview(<ScTraining />)} />
@@ -49,7 +50,7 @@ export default function App() {
           </Routes>
           </Suspense>
         </main>
-        <Footer />
+        <StoreFooter />
       </div>
     </ThemeProvider>
   )
