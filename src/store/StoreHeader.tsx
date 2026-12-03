@@ -1,10 +1,24 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
-/* Announcement ticker, then a label-style header: links left, wordmark centred, contact right. */
+/* Announcement ticker, then the header: links on the left, the wordmark on the right.
+   On the homepage it sits transparent over the hero, then turns solid once you scroll. */
 const TICKER = ['Product designer · Sydney, Australia', 'Ten years in product', 'Four case studies, one side project', 'Résumé: free download']
 
 export default function StoreHeader() {
   const run = [...TICKER, ...TICKER]
+  const { pathname } = useLocation()
+  const home = pathname === '/'
+  const [scrolled, setScrolled] = useState(false)
+  const [menu, setMenu] = useState(false)
+  useEffect(() => setMenu(false), [pathname])
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  const over = home && !scrolled && !menu
   return (
     <>
       <div className="sx-ticker" aria-label={TICKER.join('. ')}>
@@ -12,17 +26,16 @@ export default function StoreHeader() {
           {[0, 1].map((k) => <span key={k} className="sx-ticker-run">{run.map((t, i) => <span key={i}>{t}</span>)}</span>)}
         </div>
       </div>
-      <header className="sx-header">
-        <nav className="sx-nav sx-nav-left" aria-label="Shop">
+      <header className={`sx-header ${home ? 'is-home' : ''} ${over ? 'is-over' : ''} ${menu ? 'is-menu' : ''}`}>
+        <button type="button" className="sx-menu-btn" aria-expanded={menu} aria-controls="sx-main-nav" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
+        <nav className="sx-nav" id="sx-main-nav" aria-label="Main" onClick={() => setMenu(false)}>
           <Link to="/#skills">Many Hats</Link>
           <Link to="/#work">The Work</Link>
           <Link to="/#about">About</Link>
-        </nav>
-        <Link to="/" className="sx-wordmark" aria-label="Paula White, home">PAULA WHITE.</Link>
-        <nav className="sx-nav sx-nav-right" aria-label="Contact">
           <a href="/paula-white-resume.pdf">Résumé</a>
           <a href="mailto:paula-white@hotmail.com">Contact</a>
         </nav>
+        <Link to="/" className="sx-wordmark" aria-label="Paula White, home">PAULA WHITE.</Link>
       </header>
     </>
   )
