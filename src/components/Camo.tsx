@@ -58,7 +58,24 @@ function lobe(ctx: CanvasRenderingContext2D, cx: number, cy: number, w: number, 
   ctx.closePath()
 }
 
-export default function Camo({ base, accent, text }: { base: string; accent: string; text: string }) {
+/** The three patch colours on top of the base, shared by the still and the moving camo. */
+function camoColours(base: string, accent: string, text: string): [number, number, number][] {
+  // A deeper shade of the base, a lighter tint of it, then accent patches on top. Near-black bases step towards the accent instead.
+  const deep = isNearBlack(base) ? blend(base, accent, 0.09) : blend(base, '#000000', 0.165)
+  return [
+    deep,
+    blend(base, '#FFFFFF', 0.225),
+    // If the accent is too close to the text colour (a dark accent under dark text), use a pale tint instead.
+    lumDiff(accent, text) > 0.25 ? blend(base, accent, 0.64) : blend(base, '#FFFFFF', 0.41),
+  ]
+}
+
+export default function Camo({ base, accent, text, live = false }: { base: string; accent: string; text: string; live?: boolean }) {
+  if (live && supportsLive()) return <CamoLive base={base} accent={accent} text={text} />
+  return <CamoStill base={base} accent={accent} text={text} />
+}
+
+function CamoStill({ base, accent, text }: { base: string; accent: string; text: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -74,14 +91,11 @@ export default function Camo({ base, accent, text }: { base: string; accent: str
       ctx.fillStyle = base
       ctx.fillRect(0, 0, w, h)
 
-      // Colourful camo: a deeper shade of the base, a lighter tint of it, then
-      // small accent patches on top. Near-black bases step towards the accent instead.
-      const deep = isNearBlack(base) ? blend(base, accent, 0.09) : blend(base, '#000000', 0.165)
+      const [c1, c2, c3] = camoColours(base, accent, text)
       const layers: [[number, number, number], number, [number, number]][] = [
-        [deep, 14, [110, 190]],
-        [blend(base, '#FFFFFF', 0.225), 16, [90, 160]],
-        // If the accent is too close to the text colour (a dark accent under dark text), use a pale tint instead.
-        [lumDiff(accent, text) > 0.25 ? blend(base, accent, 0.64) : blend(base, '#FFFFFF', 0.41), 12, [60, 120]],
+        [c1, 14, [110, 190]],
+        [c2, 16, [90, 160]],
+        [c3, 12, [60, 120]],
       ]
 
       // Bigger screens get bigger patches, not just more of them.
@@ -128,6 +142,133 @@ export default function Camo({ base, accent, text }: { base: string; accent: str
     ro.observe(el)
     draw()
     return () => { ro.disconnect(); clearTimeout(t) }
+  }, [base, accent, text])
+
+  return <canvas ref={ref} className="camo-canvas" aria-hidden="true" />
+}
+
+/* ---------- Moving camo ----------
+ * The same three layers, drawn on the graphics card from slow, smooth noise and cut to a hard edge,
+ * so the patches keep the print's shape and colours while they morph and drift. The cursor pushes them aside.
+ * Still for anyone who prefers reduced motion; falls back to the still camo without WebGL2.
+ */
+function supportsLive() {
+  try { return typeof window !== 'undefined' && !!document.createElement('canvas').getContext('webgl2') } catch { return false }
+}
+
+const VERT = `#version 300 es
+in vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`
+
+const FRAG = `#version 300 es
+precision highp float;
+uniform vec2 res; uniform float t; uniform float scale; uniform vec2 mouse; uniform float push;
+uniform vec3 base, c1, c2, c3;
+out vec4 o;
+vec4 permute(vec4 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+float snoise(vec3 v) {
+  const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0); const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy)); vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz); vec3 l = 1.0 - g; vec3 i1 = min(g.xyz, l.zxy); vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + C.xxx; vec3 x2 = x0 - i2 + 2.0 * C.xxx; vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+  i = mod(i, 289.0);
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 1.0 / 7.0; vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z * ns.z); vec4 x_ = floor(j * ns.z); vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ * ns.x + ns.yyyy; vec4 y = y_ * ns.x + ns.yyyy; vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy); vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0) * 2.0 + 1.0; vec4 s1 = floor(b1) * 2.0 + 1.0; vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy; vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+  vec3 p0 = vec3(a0.xy, h.x); vec3 p1 = vec3(a0.zw, h.y); vec3 p2 = vec3(a1.xy, h.z); vec3 p3 = vec3(a1.zw, h.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0); m = m * m;
+  return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+}
+// One camo layer: a big smooth shape with a little wobble on its edge, cut at a threshold.
+float layer(vec2 px, float size, float seed, float thr) {
+  vec2 q = px / (size * scale) + vec2(seed * 7.13, seed * 3.71);
+  q += vec2(t * 0.07, -t * 0.03);
+  float f = snoise(vec3(q, t * 0.09 + seed)) * 0.72 + snoise(vec3(q * 2.6, t * 0.13 - seed)) * 0.28;
+  float w = fwidth(f);
+  return smoothstep(thr - w, thr + w, f);
+}
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
+  // The cursor pushes the print aside
+  vec2 d = px - mouse; float r = 260.0 * scale;
+  px -= normalize(d + 0.0001) * push * 90.0 * scale * exp(-dot(d, d) / (r * r));
+  vec3 col = base;
+  col = mix(col, c1, layer(px, 420.0, 1.0, -0.02));
+  col = mix(col, c2, layer(px, 340.0, 2.0, 0.12));
+  col = mix(col, c3, layer(px, 230.0, 3.0, 0.36));
+  o = vec4(col, 1.0);
+}`
+
+function CamoLive({ base, accent, text }: { base: string; accent: string; text: string }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const gl = el.getContext('webgl2', { antialias: false, premultipliedAlpha: false })
+    if (!gl) return
+    const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s }
+    const prog = gl.createProgram()!
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG))
+    gl.linkProgram(prog)
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return
+    gl.useProgram(prog)
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+    const u = (n: string) => gl.getUniformLocation(prog, n)
+    const v3 = (c: [number, number, number]) => c.map((x) => x / 255) as [number, number, number]
+    const [c1, c2, c3] = camoColours(base, accent, text)
+    gl.uniform3f(u('base'), ...v3(rgb(base))); gl.uniform3f(u('c1'), ...v3(c1)); gl.uniform3f(u('c2'), ...v3(c2)); gl.uniform3f(u('c3'), ...v3(c3))
+
+    let dpr = 1, w = 0, h = 0
+    const size = () => {
+      w = el.clientWidth; h = el.clientHeight
+      dpr = Math.min(1.5, window.devicePixelRatio || 1)
+      el.width = Math.round(w * dpr); el.height = Math.round(h * dpr)
+      gl.viewport(0, 0, el.width, el.height)
+      gl.uniform2f(u('res'), el.width, el.height)
+      gl.uniform1f(u('scale'), Math.max(1, Math.min(2, w / 700)) * dpr)
+    }
+    size()
+    const ro = new ResizeObserver(size); ro.observe(el)
+
+    // The cursor, eased, so the print flows rather than snaps
+    const m = { x: -9999, y: -9999, tx: -9999, ty: -9999, p: 0, tp: 0 }
+    const onMove = (e: PointerEvent) => {
+      const b = el.getBoundingClientRect()
+      m.tx = (e.clientX - b.left) * dpr; m.ty = (e.clientY - b.top) * dpr
+      m.tp = e.clientY >= b.top && e.clientY <= b.bottom ? 1 : 0
+      if (m.x < -9000) { m.x = m.tx; m.y = m.ty }
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // A fixed start for the day, so the print begins in the same place while you browse
+    let t = (Math.floor(Date.now() / 86400000) % 97) * 10
+    let raf = 0, last = performance.now(), visible = true
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now
+      if (!still) t += dt
+      m.x += (m.tx - m.x) * 0.08; m.y += (m.ty - m.y) * 0.08; m.p += (m.tp - m.p) * 0.05
+      gl.uniform1f(u('t'), t); gl.uniform2f(u('mouse'), m.x, m.y); gl.uniform1f(u('push'), still ? 0 : m.p)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+      raf = visible && !still ? requestAnimationFrame(frame) : 0
+    }
+    // Only run while on screen
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) }
+    })
+    io.observe(el)
+    raf = requestAnimationFrame(frame)
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener('pointermove', onMove) }
   }, [base, accent, text])
 
   return <canvas ref={ref} className="camo-canvas" aria-hidden="true" />

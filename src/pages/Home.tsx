@@ -35,7 +35,7 @@ export default function Home() {
   }
   const renderBg = (bg: string) =>
     bg === 'marquee' ? <Marquee family={type.display} weight={type.wt} fontStyle={type.st} base={palette.p} ink={palette.a} quiet />
-    : bg === 'camo' ? <Camo base={palette.p} accent={palette.a} text={palette.onP} />
+    : bg === 'camo' ? <Camo base={palette.p} accent={palette.a} text={palette.onP} live />
     : bg === 'dots' ? <DotType family={type.display} weight={type.wt} fontStyle={type.st} dot={palette.a} grid={palette.onP} />
     : null
   // The headline greets you, then compliments you once you've remixed anything.
