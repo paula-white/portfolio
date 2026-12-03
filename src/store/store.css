@@ -130,3 +130,13 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
   .sx-footer { padding: 0 16px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .sx-ticker-track { animation: none; } .sx-shot, .sx-quick, .sx-tile .gx-tee { transition: none; } }
+
+/* Cap photos: front by default, side view on hover, like a store */
+.sx-photo { position: absolute; inset: 0; margin: auto; width: 78%; height: 78%; object-fit: contain; transition: opacity .45s ease; }
+.sx-photo-side { opacity: 0; }
+@media (hover: hover) {
+  .sx-card:hover .has-side .sx-photo-front { opacity: 0; }
+  .sx-card:hover .has-side .sx-photo-side { opacity: 1; }
+}
+.sx-hero-mid { background: #E9E9E7; }
+.sx-hero-photo { width: 62%; max-height: 72%; object-fit: contain; }

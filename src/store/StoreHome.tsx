@@ -25,14 +25,14 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
   },
 ]
 
-const SKILLS: { name: string; line: string; colour: Colour; badge: ReactNode }[] = [
+const SKILLS: { name: string; line: string; colour: Colour; badge: ReactNode; front?: string; side?: string }[] = [
   {
     name: 'Research Cap', colour: 'black',
     line: 'I start with people. I talk to customers until I understand what they actually need, not just what they ask for.',
     badge: <g><circle cx="-7" cy="-5" r="21" className="em-ring" /><path d="M8 10 L 26 28" className="em-line" /></g>,
   },
   {
-    name: 'Design Cap', colour: 'white',
+    name: 'Design Cap', colour: 'white', front: '/caps/design-front.webp', side: '/caps/design-side.webp',
     line: 'Nothing is accidental. Every detail is considered, every decision intentional.',
     badge: <text x="0" y="18" textAnchor="middle" className="em-type">Aa</text>,
   },
@@ -42,7 +42,7 @@ const SKILLS: { name: string; line: string; colour: Colour; badge: ReactNode }[]
     badge: <g><rect x="-30" y="2" width="28" height="21" rx="3" className="em-fill" /><rect x="2" y="2" width="28" height="21" rx="3" className="em-fill" /><rect x="-14" y="-23" width="28" height="21" rx="3" className="em-fill" /></g>,
   },
   {
-    name: 'Ship Cap', colour: 'ecru',
+    name: 'Ship Cap', colour: 'ecru', side: '/caps/ship-side.webp',
     line: 'Then I ship it and watch the numbers. If the data says it isn’t working, I go again.',
     badge: <g><circle r="26" className="em-ring" /><path d="M-10 10 L 10 -10 M-3 -10 H 10 V 3" className="em-line" /></g>,
   },
@@ -55,7 +55,7 @@ export default function StoreHome() {
       {/* Hero: two product shots, one line, one link */}
       <section className="sx-hero">
         <div className="sx-hero-half"><Tee colour="black" print={WORK[0].print} /></div>
-        <div className="sx-hero-half sx-hero-dark"><Cap colour="white" badge={SKILLS[1].badge} /></div>
+        <div className="sx-hero-half sx-hero-mid"><img className="sx-hero-photo" src="/caps/design-front.webp" alt="" /></div>
         <div className="sx-hero-copy">
           <h1 className="sx-hero-title">I wear many hats.</h1>
           <span className="sx-hero-links">
@@ -99,10 +99,17 @@ export default function StoreHome() {
             <li key={s.name} className={quick === i ? 'is-quick' : ''}>
               <button
                 type="button" className="sx-card" aria-expanded={quick === i}
-                onClick={() => setQuick(quick === i ? null : i)} onMouseEnter={() => setQuick(i)} onMouseLeave={() => setQuick(null)}
+                onClick={() => setQuick(quick === i ? null : i)}
               >
-                <span className="sx-tile">
-                  <span className="sx-shot"><Cap colour={s.colour} badge={s.badge} /></span>
+                <span className={`sx-tile ${s.front && s.side ? 'has-side' : ''}`}>
+                  <span className="sx-shot">
+                    {s.front || s.side ? (
+                      <>
+                        <img className="sx-photo sx-photo-front" src={s.front ?? s.side} alt={`${s.name}, front`} />
+                        {s.front && s.side && <img className="sx-photo sx-photo-side" src={s.side} alt="" loading="lazy" />}
+                      </>
+                    ) : <Cap colour={s.colour} badge={s.badge} />}
+                  </span>
                   <span className="sx-quick">{s.line}</span>
                   <span className="sx-plus" aria-hidden="true">{quick === i ? '–' : '+'}</span>
                 </span>
