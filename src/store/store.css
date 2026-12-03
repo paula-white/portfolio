@@ -1,6 +1,6 @@
 /* ===== The store: black and white, like a label's website ===== */
 .sx {
-  --sx-ink: #111111; --sx-paper: #FFFFFF; --sx-tile: #F2F2F0; --sx-muted: #6E6E6E; --sx-line: #E4E4E2;
+  --sx-ink: #111111; --sx-paper: #FFFFFF; --sx-tile: #F2F2F2; --sx-muted: #6E6E6E; --sx-line: #E4E4E2;
   --sx-serif: 'Newsreader', 'Times New Roman', serif; --sx-sans: 'Inter Tight', system-ui, sans-serif;
   background: var(--sx-paper) !important; color: var(--sx-ink) !important; font-family: var(--sx-sans);
 }
@@ -138,7 +138,7 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
   .sx-card:hover .has-side .sx-photo-front { opacity: 0; }
   .sx-card:hover .has-side .sx-photo-side { opacity: 1; }
 }
-.sx-hero-mid { background: #E9E9E7; }
+.sx-hero-mid { background: #F2F2F2; }
 .sx-hero-photo { width: 62%; max-height: 72%; object-fit: contain; }
 
 /* Hats are for looking at, not clicking: hover shows the side view and what the skill means */
