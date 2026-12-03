@@ -1850,4 +1850,4 @@ html[data-dark] .printbar .pb-cell { border-color: rgba(255, 255, 255, .12) !imp
 html:not([data-dark]) .printbar { background: color-mix(in srgb, var(--p) 90%, var(--ink)) !important; color: var(--ink) !important; }
 html:not([data-dark]) .pb-tip { background: color-mix(in srgb, var(--p) 90%, var(--ink)) !important; color: var(--ink) !important; }
 /* Navy is already near black, so its bar is a richer navy rather than a darker one */
-html[data-pal="navymint"] .printbar, html[data-pal="navymint"] .pb-tip { background: #0E1238 !important; }
+html[data-pal="navymint"] .printbar, html[data-pal="navymint"] .pb-tip { background: #0A1630 !important; }
