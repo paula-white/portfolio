@@ -155,7 +155,7 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
   .sx-hat-line { display: block; }
 }
 /* The side view is wide, so give it the full tile width and don't shrink it on hover */
-.sx-photo-side { width: 96%; height: 74%; }
+.sx-photo-side { width: 88%; height: 70%; }
 @media (hover: hover) {
-  .sx-card-hat:hover .has-side .sx-shot { transform: translateY(-14%) scale(1.08); }
+  .sx-card-hat:hover .has-side .sx-shot { transform: translateY(-14%) scale(1.02); }
 }
