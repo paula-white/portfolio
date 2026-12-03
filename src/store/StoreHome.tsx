@@ -80,11 +80,15 @@ export default function StoreHome() {
         </ul>
       </section>
 
-      {/* Product placement: the whole range, stacked */}
-      <section className="sx-range">
-        <a href="#skills" className="sx-range-link" aria-label="The full range of hats">
-          <img className="sx-range-img" src="/campaign/all-caps.webp" alt="All four caps stacked on a chrome rack against deep red tiles" loading="lazy" />
-          <span className="sx-link sx-link-bare sx-range-label">The full range</span>
+      {/* Product placement: the Design cap up close, the whole range stacked */}
+      <section className="sx-place">
+        <Link to="/hats/design" className="sx-place-half">
+          <img className="sx-place-solo" src="/caps/design-front.webp" alt="The Design Cap" loading="lazy" />
+          <span className="sx-link sx-link-bare sx-place-label">The Design Cap</span>
+        </Link>
+        <a href="#skills" className="sx-place-half sx-place-photo" aria-label="The full range of hats">
+          <img src="/campaign/all-caps.webp" alt="All four caps stacked on a chrome rack against deep red tiles" loading="lazy" />
+          <span className="sx-link sx-link-bare sx-place-label sx-place-label-top">The full range</span>
         </a>
       </section>
 
