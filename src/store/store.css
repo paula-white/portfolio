@@ -315,3 +315,5 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
   .sx-menu-btn { justify-self: end; }
   .sx-nav-mobile { display: block; }
 }
+/* Ticker runs left to right */
+.sx-ticker-track { animation-direction: reverse; }
