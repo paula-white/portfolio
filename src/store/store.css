@@ -163,3 +163,5 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .sx-photo { transition: none !important; }
 /* Fully sharp: no easing on the hats at all */
 .sx-card-hat .sx-shot, .sx-card-hat .sx-quick { transition: none !important; }
+/* Front shots: one shared box, so tall and wide caps look the same size */
+.sx-photo-front { width: 76%; height: 62%; }

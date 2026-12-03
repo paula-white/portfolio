@@ -27,7 +27,7 @@ const WORK: { to: string; name: string; sub: string; when: string; colour: Colou
 
 const SKILLS: { name: string; line: string; colour: Colour; badge: ReactNode; front?: string; side?: string }[] = [
   {
-    name: 'Research Cap', colour: 'black',
+    name: 'Research Cap', colour: 'black', front: '/caps/research-front.webp', side: '/caps/research-side.webp',
     line: 'I start with people. I talk to customers until I understand what they actually need, not just what they ask for.',
     badge: <g><circle cx="-7" cy="-5" r="21" className="em-ring" /><path d="M8 10 L 26 28" className="em-line" /></g>,
   },
@@ -37,12 +37,12 @@ const SKILLS: { name: string; line: string; colour: Colour; badge: ReactNode; fr
     badge: <text x="0" y="18" textAnchor="middle" className="em-type">Aa</text>,
   },
   {
-    name: 'Build Cap', colour: 'charcoal',
+    name: 'Build Cap', colour: 'charcoal', front: '/caps/build-front.webp', side: '/caps/build-side.webp',
     line: 'I prototype fast, put it in front of real people, and iterate until it works.',
     badge: <g><rect x="-30" y="2" width="28" height="21" rx="3" className="em-fill" /><rect x="2" y="2" width="28" height="21" rx="3" className="em-fill" /><rect x="-14" y="-23" width="28" height="21" rx="3" className="em-fill" /></g>,
   },
   {
-    name: 'Ship Cap', colour: 'ecru', side: '/caps/ship-side.webp',
+    name: 'Ship Cap', colour: 'ecru', front: '/caps/ship-front.webp', side: '/caps/ship-side.webp',
     line: 'Then I ship it and watch the numbers. If the data says it isn’t working, I go again.',
     badge: <g><circle r="26" className="em-ring" /><path d="M-10 10 L 10 -10 M-3 -10 H 10 V 3" className="em-line" /></g>,
   },
