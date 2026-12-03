@@ -209,3 +209,16 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 }
 .pdp-shot img { position: absolute; inset: 0; margin: auto; width: auto !important; height: auto !important; max-width: 86%; max-height: 86%; }
 .pdp-shot.is-phone img { max-height: 82%; border-radius: 22px; }
+
+/* Hat product page */
+.pdp-gallery-hat { grid-template-columns: 1fr; }
+.pdp-shot-cap { aspect-ratio: 4 / 3; }
+.pdp-shot-cap img { max-width: 78%; max-height: 80%; }
+.pdp-no { margin: 0 0 8px; font: 500 12px var(--sx-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--sx-muted); }
+.pdp-desc { margin: 18px 0 0; font: 400 17px/1.6 var(--sx-sans); max-width: 30em; }
+.pdp-cta-ghost { margin-top: 8px; background: transparent; color: var(--sx-ink) !important; box-shadow: inset 0 0 0 1px var(--sx-ink); }
+.pdp-cta-ghost:hover { background: var(--sx-tile); }
+.pdp-more { margin-top: 72px; }
+.pdp-more-t { margin: 0 0 20px; font: 400 24px var(--sx-serif); text-transform: uppercase; }
+.pdp-more .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .pdp-more .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
