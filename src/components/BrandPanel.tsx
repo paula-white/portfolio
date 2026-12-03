@@ -11,7 +11,7 @@ export default function BrandPanel({ children, className = '', id, as: Tag = 'se
   const bg = solid ? 'plain' : look.bg
   const renderBg = (k: string) =>
     k === 'marquee' ? <Marquee family={type.display} weight={type.wt} fontStyle={type.st} base={palette.p} ink={palette.a} seed={seed} quiet />
-    : k === 'camo' ? <Camo base={palette.p} accent={palette.a} text={palette.onP} />
+    : k === 'camo' ? <Camo base={palette.p} accent={palette.a} text={palette.onP} live />
     : k === 'dots' ? <DotType field dot={palette.a} grid={palette.onP} />
     : null
   return (

@@ -153,7 +153,7 @@ function CamoStill({ base, accent, text }: { base: string; accent: string; text:
 
 /* ---------- Rippling camo ----------
  * The exact still print, painted once, then drawn on the graphics card through a slow, gentle wave,
- * like seeing it through moving water. The cursor sends out a soft ripple.
+ * like seeing it through moving water.
  * Still for anyone who prefers reduced motion; falls back to the still camo without WebGL2.
  */
 function supportsLive() {
@@ -165,7 +165,7 @@ in vec2 p; out vec2 uv; void main() { uv = p * 0.5 + 0.5; uv.y = 1.0 - uv.y; gl_
 
 const FRAG = `#version 300 es
 precision highp float;
-in vec2 uv; uniform sampler2D tex; uniform vec2 res; uniform float t; uniform float k; uniform vec2 mouse; uniform float push;
+in vec2 uv; uniform sampler2D tex; uniform vec2 res; uniform float t; uniform float k;
 out vec4 o;
 void main() {
   vec2 px = uv * res;
@@ -174,9 +174,6 @@ void main() {
     sin(px.y / (180.0 * k) + t * 0.9) + 0.5 * sin(px.y / (97.0 * k) - t * 0.6 + px.x / (400.0 * k)),
     cos(px.x / (210.0 * k) + t * 0.7) + 0.5 * cos(px.x / (110.0 * k) + t * 0.5 - px.y / (380.0 * k))
   ) * 5.0 * k;
-  // A soft ripple rolling out from the cursor
-  vec2 d = px - mouse; float r = length(d);
-  off += normalize(d + 0.0001) * sin(r / (26.0 * k) - t * 3.2) * 6.0 * k * push * exp(-r / (220.0 * k));
   o = texture(tex, (px + off) / res);
 }`
 
@@ -223,26 +220,15 @@ function CamoLive({ base, accent, text }: { base: string; accent: string; text: 
       draw()
     }
 
-    // The cursor, eased, so the ripple flows rather than snaps
-    const m = { x: -9999, y: -9999, tx: -9999, ty: -9999, p: 0, tp: 0 }
-    const onMove = (e: PointerEvent) => {
-      const b = el.getBoundingClientRect()
-      m.tx = (e.clientX - b.left) * dpr; m.ty = (e.clientY - b.top) * dpr
-      m.tp = e.clientY >= b.top && e.clientY <= b.bottom ? 1 : 0
-      if (m.x < -9000) { m.x = m.tx; m.y = m.ty }
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let t = 0, raf = 0, last = performance.now(), visible = true
     function draw() {
-      gl!.uniform1f(u('t'), t); gl!.uniform2f(u('mouse'), m.x, m.y); gl!.uniform1f(u('push'), still ? 0 : m.p)
+      gl!.uniform1f(u('t'), t)
       gl!.drawArrays(gl!.TRIANGLES, 0, 3)
     }
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now
       t += dt
-      m.x += (m.tx - m.x) * 0.1; m.y += (m.ty - m.y) * 0.1; m.p += (m.tp - m.p) * 0.05
       draw()
       raf = visible ? requestAnimationFrame(frame) : 0
     }
@@ -250,7 +236,7 @@ function CamoLive({ base, accent, text }: { base: string; accent: string; text: 
     const ro = new ResizeObserver(() => { clearTimeout(rt); rt = window.setTimeout(size, 120) })
     ro.observe(el)
     size()
-    if (still) return () => { ro.disconnect(); clearTimeout(rt); window.removeEventListener('pointermove', onMove) }
+    if (still) return () => { ro.disconnect(); clearTimeout(rt) }
     // Only run while on screen
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
@@ -258,7 +244,7 @@ function CamoLive({ base, accent, text }: { base: string; accent: string; text: 
     })
     io.observe(el)
     raf = requestAnimationFrame(frame)
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(rt); window.removeEventListener('pointermove', onMove) }
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(rt) }
   }, [base, accent, text])
 
   return <canvas ref={ref} className="camo-canvas" aria-hidden="true" />
