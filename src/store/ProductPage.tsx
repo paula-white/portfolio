@@ -1,17 +1,19 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Colour } from './Garments'
+import { HATS } from './hats'
 
 /*
- * A case study as a product page: images down the left, the details on the right.
- * "What I worked on" is the feature list; "The story" is the one moment that shows the thinking;
- * reviews are real customer feedback.
+ * A project as a product page: an overview of what I worked on there over the years, not a single case study.
+ * The basics at a glance, the hats I wore (linking to the skills), what I worked on, a few highlights,
+ * and real customer feedback as reviews.
  */
 type Product = {
   slug: string; name: string; when: string; sub: string; colour: Colour; colourName: string; print: ReactNode
   facts: [string, string][]
-  story: ReactNode
+  hats: string[]
   worked: string[]
+  highlights: string[]
   reviews: string[]
   images: { src: string; alt: string; kind?: 'phone' | 'cap' }[]
 }
@@ -26,19 +28,22 @@ export const PRODUCTS: Record<string, Product> = {
       ['Team', 'Product manager, engineering lead'],
       ['Outcome', 'Acquired by SafetyCulture'],
     ],
-    story: (
-      <>
-        <p><b>The problem.</b> Learners opened the app and couldn’t tell what to do next. The homescreen showed three courses at a time, with nothing to say what was in progress, up next or done, and admins were ordering 100+ courses by hand.</p>
-        <p><b>What I did.</b> I mapped every way customers already ordered courses and worked with engineering on one rule that ranks them, so the right course rises to the top without admin effort.</p>
-        <p><b>How we shipped it.</b> A front-end-only build behind a feature flag with 50+ accounts, six months of customer feedback until it worked for the 80%, then a staged roll-out.</p>
-      </>
-    ),
+    hats: ['research', 'design', 'build', 'ship'],
     worked: [
-      'Learner homescreen overhaul, end to end',
+      'The learner app, end to end',
       'Sign-up, log-in and branded registration',
+      'The learner homescreen: paths, up next and continue learning',
+      'Brain Boost and Rapid Refresh quizzes',
       'Gamification: achievements and leaderboards',
       'Learning paths and course banners',
-      'Brand, website and investor decks, through to acquisition',
+      'The EdApp brand and edapp.com',
+      'Sales and investor decks, through to acquisition',
+    ],
+    highlights: [
+      'Sole mobile designer for five years',
+      '200K+ monthly learners in 90+ countries',
+      'Homescreen overhaul tested behind a feature flag with 50+ accounts, then rolled out in stages',
+      'Helped take EdApp through to acquisition by SafetyCulture',
     ],
     reviews: [
       'Love it, it’s much easier to identify mandatory training.',
@@ -96,13 +101,28 @@ export default function ProductPage({ slug }: { slug: string }) {
             {p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
 
+          <p className="pdp-label">Hats worn</p>
+          <div className="pdp-hats">
+            {p.hats.map((slug) => {
+              const h = HATS.find((x) => x.slug === slug)
+              return h ? (
+                <Link key={slug} to={`/hats/${slug}`} className="pdp-hat" title={h.name}>
+                  <img src={h.front ?? h.side} alt="" />
+                  <span>{h.name.replace(/^The | Cap$/g, '')}</span>
+                </Link>
+              ) : null
+            })}
+          </div>
+
           <a className="pdp-cta" href={`mailto:paula-white@hotmail.com?subject=${encodeURIComponent(`About ${p.name.replace(/^The | Cap$/g, '')}`)}`}>Ask me about this project</a>
           <p className="pdp-note">Full walkthrough available on request.</p>
 
           <div className="pdp-panels">
-            <Panel title="The story" open>{p.story}</Panel>
-            <Panel title="What I worked on">
+            <Panel title="What I worked on" open>
               <ul className="pdp-list">{p.worked.map((w) => <li key={w}>{w}</li>)}</ul>
+            </Panel>
+            <Panel title="Highlights">
+              <ul className="pdp-list">{p.highlights.map((w) => <li key={w}>{w}</li>)}</ul>
             </Panel>
             <Panel title={`Reviews (${p.reviews.length})`}>
               <ul className="pdp-reviews">

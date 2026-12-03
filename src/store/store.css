@@ -352,3 +352,9 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 /* Cap shots on a work product page: full width, like the hat pages */
 .pdp-shot-capwide { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 .pdp-shot-capwide img { max-width: 78% !important; max-height: 80% !important; }
+/* Hats worn on a project: small cap thumbnails linking to each skill */
+.pdp-hats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pdp-hat { display: flex; flex-direction: column; gap: 6px; }
+.pdp-hat img { width: 100%; aspect-ratio: 1; object-fit: contain; padding: 10%; background: var(--sx-tile); box-sizing: border-box; outline: 1px solid transparent; outline-offset: -1px; }
+.pdp-hat:hover img { outline-color: var(--sx-ink); }
+.pdp-hat span { font: 500 11px var(--sx-sans); letter-spacing: .08em; text-transform: uppercase; }
