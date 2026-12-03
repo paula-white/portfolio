@@ -57,8 +57,11 @@ export default function StoreHome() {
         <div className="sx-hero-half"><Tee colour="black" print={WORK[0].print} /></div>
         <div className="sx-hero-half sx-hero-dark"><Cap colour="white" badge={SKILLS[1].badge} /></div>
         <div className="sx-hero-copy">
-          <h1 className="sx-hero-title">New arrivals. Drop 26.</h1>
-          <a href="#work" className="sx-link">Shop the work</a>
+          <h1 className="sx-hero-title">I wear many hats.</h1>
+          <span className="sx-hero-links">
+            <a href="#work" className="sx-link">Shop the work</a>
+            <a href="#skills" className="sx-link">Shop the hats</a>
+          </span>
         </div>
       </section>
 
@@ -88,7 +91,7 @@ export default function StoreHome() {
 
       <section id="skills" className="sx-collection">
         <header className="sx-coll-head">
-          <h2 className="sx-coll-title">How I Work <sup>({SKILLS.length})</sup></h2>
+          <h2 className="sx-coll-title">Many Hats <sup>({SKILLS.length})</sup></h2>
           <p className="sx-coll-note">Research, design, build, ship.</p>
         </header>
         <ul className="sx-grid">

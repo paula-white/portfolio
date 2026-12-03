@@ -29,6 +29,7 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .sx-hero-dark { background: #1A1A1A; }
 .sx-hero-copy { position: absolute; inset: auto 0 9% 0; display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none; }
 .sx-hero-copy a { pointer-events: auto; }
+.sx-hero-links { display: flex; gap: 10px; }
 .sx-hero-title { margin: 0; padding: 8px 16px; font: 400 clamp(22px, 2.4vw, 34px) var(--sx-serif); text-transform: uppercase; letter-spacing: .02em; background: var(--sx-paper); }
 .sx-link { font: 500 11px var(--sx-sans); letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; background: var(--sx-paper); padding: 6px 10px 5px; }
 .sx-link-light { background: transparent; color: var(--sx-paper) !important; padding: 0 0 3px; }

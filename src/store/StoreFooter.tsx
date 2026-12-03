@@ -24,7 +24,7 @@ export default function StoreFooter() {
           <Link to="/work/digital-resonance">Digital Resonance</Link>
         </div>
         <div>
-          <p className="sx-col-t">How I Work</p>
+          <p className="sx-col-t">Many Hats</p>
           <Link to="/#skills">Research</Link>
           <Link to="/#skills">Design</Link>
           <Link to="/#skills">Build</Link>
