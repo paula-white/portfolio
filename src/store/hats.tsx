@@ -9,7 +9,7 @@ export type Hat = {
 
 export const HATS: Hat[] = [
   {
-    slug: 'research', name: 'Research Cap', colour: 'black', front: '/caps/research-front.webp', side: '/caps/research-side.webp',
+    slug: 'research', name: 'The Research Cap', colour: 'black', front: '/caps/research-front.webp', side: '/caps/research-side.webp',
     colourway: 'Blue plaid, neon yellow wings',
     details: ['Customer interviews and usability testing', 'Churn and cancellation analysis', 'Competitor and market research', 'Problem framing before anyone opens Figma', 'Findings that change decisions, not just fill decks'],
     wornOn: [
@@ -24,7 +24,7 @@ export const HATS: Hat[] = [
     badge: <g><circle cx="-7" cy="-5" r="21" className="em-ring" /><path d="M8 10 L 26 28" className="em-line" /></g>,
   },
   {
-    slug: 'design', name: 'Design Cap', colour: 'white', front: '/caps/design-front.webp', side: '/caps/design-side.webp',
+    slug: 'design', name: 'The Design Cap', colour: 'white', front: '/caps/design-front.webp', side: '/caps/design-side.webp',
     colourway: 'Washed black, cream gothic embroidery',
     details: ['Interaction and interface design', 'Design systems, built and merged', 'Brand, web and pitch decks', 'High-fidelity prototypes', 'Details nobody notices until they’re missing'],
     wornOn: [
@@ -39,7 +39,7 @@ export const HATS: Hat[] = [
     badge: <text x="0" y="18" textAnchor="middle" className="em-type">Aa</text>,
   },
   {
-    slug: 'build', name: 'Build Cap', colour: 'charcoal', front: '/caps/build-front.webp', side: '/caps/build-side.webp',
+    slug: 'build', name: 'The Build Cap', colour: 'charcoal', front: '/caps/build-front.webp', side: '/caps/build-side.webp',
     colourway: 'Grey wash, orange flame stitching',
     details: ['Rapid prototyping with real data', 'Front-end builds for testing ideas early', 'Production code, not just handover files', 'Close partnership with engineering', 'QA until it’s right, not just done'],
     wornOn: [
@@ -54,7 +54,7 @@ export const HATS: Hat[] = [
     badge: <g><rect x="-30" y="2" width="28" height="21" rx="3" className="em-fill" /><rect x="2" y="2" width="28" height="21" rx="3" className="em-fill" /><rect x="-14" y="-23" width="28" height="21" rx="3" className="em-fill" /></g>,
   },
   {
-    slug: 'ship', name: 'Ship Cap', colour: 'ecru', front: '/caps/ship-front.webp', side: '/caps/ship-side.webp',
+    slug: 'ship', name: 'The Ship Cap', colour: 'ecru', front: '/caps/ship-front.webp', side: '/caps/ship-side.webp',
     colourway: 'Cow print, black mesh trucker',
     details: ['Staged roll-outs and feature flags', 'Launch plans that protect customers', 'Measuring what matters after release', 'Iterating on real feedback', 'Delivery on fixed dates'],
     wornOn: [

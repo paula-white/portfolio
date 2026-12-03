@@ -29,7 +29,7 @@ export default function HatPage() {
         </div>
 
         <aside className="pdp-info">
-          <p className="pdp-no">No. 0{i + 1} · 001 Collection</p>
+          <p className="pdp-no">Style 0{i + 1} / Collection 001</p>
           <h1 className="pdp-name">{hat.name}</h1>
           <p className="pdp-price">Price on application</p>
           <p className="pdp-desc">{hat.line}</p>
@@ -84,7 +84,7 @@ export default function HatPage() {
                     {h.front && h.side && <img className="sx-photo sx-photo-side" src={h.side} alt="" loading="lazy" />}
                   </span>
                 </span>
-                <span className="sx-meta"><span className="sx-name">{h.name}</span><span className="sx-price">No. 0{HATS.indexOf(h) + 1}</span></span>
+                <span className="sx-meta"><span className="sx-name">{h.name}</span><span className="sx-price">Style 0{HATS.indexOf(h) + 1} / Collection 001</span></span>
               </Link>
             </li>
           ))}

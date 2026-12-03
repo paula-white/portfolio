@@ -76,7 +76,7 @@ export default function StoreHome() {
                 </span>
                 <span className="sx-meta">
                   <span className="sx-name">{s.name}</span>
-                  <span className="sx-price">No. 0{i + 1}</span>
+                  <span className="sx-price">Style 0{i + 1} / Collection 001</span>
                 </span>
               </Link>
             </li>
