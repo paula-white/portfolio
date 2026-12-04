@@ -19,7 +19,13 @@ type Product = {
   reference?: { quote: string; name: string; role: string }
   images: { src: string; alt: string; kind?: 'phone' | 'cap' | 'wide' | 'photo' }[]
   links?: [string, string][]
+  strip?: Cell[][]
 }
+
+/* A big strip of interface images under the product details. Each row is one or two cells:
+   a photo that fills its cell, or phone screens set on grey or black. */
+type Cell = { src: string; alt: string; ratio?: string }[] | { photo: string; alt: string; ratio?: string }
+
 
 export const PRODUCTS: Record<string, Product> = {
   edapp: {
@@ -31,6 +37,7 @@ export const PRODUCTS: Record<string, Product> = {
       ['Scope', 'Admin and learner experiences, mobile and web'],
       ['Scale', '200K+ monthly learners in 90+ countries'],
       ['Outcome', 'Acquired by SafetyCulture'],
+      ['Used by', 'Coca-Cola, Gucci, Pernod Ricard, Merivale'],
     ],
     hats: ['research', 'design', 'build', 'ship'],
     worked: [
@@ -63,17 +70,27 @@ export const PRODUCTS: Record<string, Product> = {
     reviews: [],
     links: [['UNITAR × EdApp, on unitar.org', 'https://unitar.org/elearning-authors']],
     images: [
-      { src: '/work/edapp/unitar-phones.webp', alt: 'UNITAR courses on EdApp, a grid of phones showing lessons on the Sustainable Development Goals', kind: 'wide' },
       { src: '/caps/edapp-front.webp', alt: 'The EdApp Cap, front', kind: 'cap' },
       { src: '/caps/edapp-side.webp', alt: 'The EdApp Cap, side', kind: 'cap' },
-      { src: '/work/edapp/unitar-addcourse.webp', alt: 'Two UNITAR courses in the EdApp library, ready to add', kind: 'photo' },
-      { src: '/work/edapp/after.webp', alt: 'The new homescreen: in progress, up next and completed rows', kind: 'phone' },
-      { src: '/work/edapp/before.webp', alt: 'The old homescreen: one long list, three courses at a time', kind: 'phone' },
-      { src: '/work/edapp/screen-1.webp', alt: 'The new Training homescreen with paths and up next', kind: 'phone' },
-      { src: '/work/edapp/screen-2.webp', alt: 'A path opened, with its lessons and a resume button', kind: 'phone' },
-      { src: '/work/edapp/screen-4.webp', alt: 'A lesson cover ready to start', kind: 'phone' },
-      { src: '/work/edapp/unitar-courses.webp', alt: 'UNITAR’s Addressing Global Challenges courses in the EdApp library', kind: 'wide' },
-      { src: '/work/edapp/unitar-educateall.webp', alt: 'Join us to #educateall, a global initiative of EdApp and UNITAR', kind: 'wide' },
+    ],
+    strip: [
+      [{ photo: '/work/edapp/unitar-phones.webp', alt: 'UNITAR courses on EdApp, a grid of phones showing lessons on the Sustainable Development Goals', ratio: '16 / 7' }],
+      [
+        [
+          { src: '/work/edapp/before.webp', alt: 'The old homescreen: one long list, three courses at a time' },
+          { src: '/work/edapp/after.webp', alt: 'The new homescreen: in progress, up next and completed rows' },
+        ],
+        { photo: '/work/edapp/unitar-addcourse.webp', alt: 'Two UNITAR courses in the EdApp library, ready to add' },
+      ],
+      [{ photo: '/work/edapp/unitar-educateall.webp', alt: 'Join us to #educateall, a global initiative of EdApp and UNITAR', ratio: '2 / 1' }],
+      [
+        [
+          { src: '/work/edapp/screen-1.webp', alt: 'The new Training homescreen with paths and up next' },
+          { src: '/work/edapp/screen-2.webp', alt: 'A path opened, with its lessons and a resume button' },
+          { src: '/work/edapp/screen-4.webp', alt: 'A lesson cover ready to start' },
+        ],
+      ],
+      [{ photo: '/work/edapp/unitar-courses.webp', alt: 'UNITAR’s Addressing Global Challenges courses in the EdApp library', ratio: '21 / 10' }],
     ],
   },
 }
@@ -159,6 +176,24 @@ export default function ProductPage({ slug }: { slug: string }) {
           </div>
         </aside>
       </div>
+
+      {p.strip && (
+        <section className="pdp-strip" aria-label="Interfaces">
+          {p.strip.map((row, r) => (
+            <div key={r} className={`pdp-strip-row is-${row.length}`}>
+              {row.map((cell, c) => Array.isArray(cell) ? (
+                <figure key={c} className={`pdp-strip-cell is-phones ${r % 2 ? 'is-ink' : ''}`}>
+                  {cell.map((im) => <img key={im.src} src={im.src} alt={im.alt} loading="lazy" />)}
+                </figure>
+              ) : (
+                <figure key={c} className="pdp-strip-cell is-photo" style={cell.ratio ? { aspectRatio: cell.ratio } : undefined}>
+                  <img src={cell.photo} alt={cell.alt} loading="lazy" />
+                </figure>
+              ))}
+            </div>
+          ))}
+        </section>
+      )}
     </div>
   )
 }
