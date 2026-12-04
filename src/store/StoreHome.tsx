@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Colour } from './Garments'
 import { HATS as SKILLS } from './hats'
+import { ISSUES, Cover } from './Issue'
 
 /*
  * The portfolio as a store, in black and white.
@@ -101,33 +102,16 @@ export default function StoreHome() {
           <h2 className="sx-coll-title">The Work <sup>({WORK.length})</sup></h2>
           <p className="sx-coll-note">Three case studies and a side project.</p>
         </header>
-        {/* Each project gets its own cap; the rest are placeholders for now */}
-        <ul className="sx-grid">
-          {WORK.map((w) => {
-            const name = `The ${w.name.replace(' Tee', '')} Cap`
+        {/* Each project is an issue of the same magazine: black-and-white covers, colour on hover */}
+        <ul className="sx-grid mg-grid">
+          {ISSUES.map((is) => {
+            const meta = <span className="sx-meta sx-meta-stack"><span className="sx-name">The {is.name} Issue</span><span className="sx-price">Issue {is.no} / {is.when}</span></span>
             return (
-              <li key={w.to}>
-                {w.front ? (
-                  <Link to={w.to} className="sx-card">
-                    <span className={`sx-tile ${w.side ? 'has-side' : ''}`}>
-                      <span className="sx-shot">
-                        <img className="sx-photo sx-photo-front" src={w.front} alt={`${name}, front`} />
-                        {w.side && <img className="sx-photo sx-photo-side" src={w.side} alt="" loading="lazy" />}
-                      </span>
-                    </span>
-                    <span className="sx-meta sx-meta-stack">
-                      <span className="sx-name">{name}</span>
-                      <span className="sx-price">{w.when} / Collection 001</span>
-                    </span>
-                  </Link>
+              <li key={is.slug}>
+                {is.cover ? (
+                  <Link to={`/work/${is.slug}`} className="sx-card"><span className="sx-tile"><Cover issue={is} /></span>{meta}</Link>
                 ) : (
-                  <div className="sx-card sx-card-blank" aria-label={`${name}, coming soon`}>
-                    <span className="sx-tile"><span className="sx-soon">Coming soon</span></span>
-                    <span className="sx-meta sx-meta-stack">
-                      <span className="sx-name">{name}</span>
-                      <span className="sx-price">{w.when} / Collection 001</span>
-                    </span>
-                  </div>
+                  <div className="sx-card sx-card-blank" aria-label={`The ${is.name} Issue, coming soon`}><span className="sx-tile"><Cover issue={is} /></span>{meta}</div>
                 )}
               </li>
             )

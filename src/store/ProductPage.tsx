@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { Colour } from './Garments'
 import { HATS } from './hats'
+import { ISSUES, Cover } from './Issue'
 
 /*
  * A project as a product page: an overview of what I worked on there over the years, not a single case study.
@@ -29,7 +30,7 @@ type Cell = { src: string; alt: string; ratio?: string }[] | { photo: string; al
 
 export const PRODUCTS: Record<string, Product> = {
   edapp: {
-    slug: 'edapp', name: 'The EdApp Cap', when: '2017–22', sub: 'Scaling a product, from startup to acquisition', colour: 'charcoal', colourName: 'Washed denim, light blue embroidery',
+    slug: 'edapp', name: 'The EdApp Issue', when: 'Issue 01 / 2017–22', sub: 'Scaling a product, from startup to acquisition', colour: 'charcoal', colourName: 'Washed denim, light blue embroidery',
     print: <g className="px"><text y="0" textAnchor="middle" className="px-mid">200K+</text><text y="34" textAnchor="middle" className="px-small">LEARNERS A MONTH</text></g>,
     intro: 'I joined EdApp as its second designer, reporting directly to the founder and helping build his vision. Over five years I designed across the whole product, admin and learner, mobile and web, and the brand around it, as it grew to 200K+ monthly learners and was acquired by SafetyCulture.',
     facts: [
@@ -70,8 +71,6 @@ export const PRODUCTS: Record<string, Product> = {
     reviews: [],
     links: [['UNITAR × EdApp, on unitar.org', 'https://unitar.org/elearning-authors']],
     images: [
-      { src: '/caps/edapp-front.webp', alt: 'The EdApp Cap, front', kind: 'cap' },
-      { src: '/caps/edapp-side.webp', alt: 'The EdApp Cap, side', kind: 'cap' },
     ],
     strip: [
       [{ photo: '/work/edapp/unitar-phones.webp', alt: 'UNITAR courses on EdApp, a grid of phones showing lessons on the Sustainable Development Goals', ratio: '16 / 7' }],
@@ -116,6 +115,9 @@ export default function ProductPage({ slug }: { slug: string }) {
       </nav>
       <div className="pdp">
         <div className="pdp-gallery">
+          {ISSUES.find((x) => x.slug === p.slug)?.cover && (
+            <figure className="pdp-shot pdp-shot-issue"><Cover issue={ISSUES.find((x) => x.slug === p.slug)!} /></figure>
+          )}
           {p.images.map((im) => (
             <figure key={im.src} className={`pdp-shot ${im.kind === 'phone' ? 'is-phone' : ''} ${im.kind === 'cap' ? 'pdp-shot-capwide' : ''} ${im.kind === 'wide' ? 'pdp-shot-wide' : ''} ${im.kind === 'photo' ? 'pdp-shot-photo' : ''}`}>
               <img src={im.src} alt={im.alt} loading="lazy" />
@@ -129,7 +131,6 @@ export default function ProductPage({ slug }: { slug: string }) {
           <p className="pdp-sub">{p.sub}</p>
           {p.intro && <p className="pdp-desc">{p.intro}</p>}
 
-          <p className="pdp-label">Colour: {p.colourName}</p>
           <dl className="pdp-facts">
             {p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
@@ -147,7 +148,7 @@ export default function ProductPage({ slug }: { slug: string }) {
             })}
           </div>
 
-          <a className="pdp-cta" href={`mailto:paula-white@hotmail.com?subject=${encodeURIComponent(`About ${p.name.replace(/^The | Cap$/g, '')}`)}`}>Ask me about this project</a>
+          <a className="pdp-cta" href={`mailto:paula-white@hotmail.com?subject=${encodeURIComponent(`About ${p.name.replace(/^The | Issue$/g, '')}`)}`}>Ask me about this project</a>
           <p className="pdp-note">The full story is made to order. Just ask.</p>
 
           <div className="pdp-panels">
