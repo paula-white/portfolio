@@ -17,7 +17,8 @@ type Product = {
   highlights: string[]
   reviews: string[]
   reference?: { quote: string; name: string; role: string }
-  images: { src: string; alt: string; kind?: 'phone' | 'cap' }[]
+  images: { src: string; alt: string; kind?: 'phone' | 'cap' | 'wide' | 'photo' }[]
+  links?: [string, string][]
 }
 
 export const PRODUCTS: Record<string, Product> = {
@@ -60,15 +61,19 @@ export const PRODUCTS: Record<string, Product> = {
       name: 'Matt Kot', role: 'Senior Software Engineering Manager, EdApp',
     },
     reviews: [],
+    links: [['UNITAR × EdApp, on unitar.org', 'https://unitar.org/elearning-authors']],
     images: [
+      { src: '/work/edapp/unitar-phones.webp', alt: 'UNITAR courses on EdApp, a grid of phones showing lessons on the Sustainable Development Goals', kind: 'wide' },
       { src: '/caps/edapp-front.webp', alt: 'The EdApp Cap, front', kind: 'cap' },
       { src: '/caps/edapp-side.webp', alt: 'The EdApp Cap, side', kind: 'cap' },
+      { src: '/work/edapp/unitar-addcourse.webp', alt: 'Two UNITAR courses in the EdApp library, ready to add', kind: 'photo' },
       { src: '/work/edapp/after.webp', alt: 'The new homescreen: in progress, up next and completed rows', kind: 'phone' },
       { src: '/work/edapp/before.webp', alt: 'The old homescreen: one long list, three courses at a time', kind: 'phone' },
       { src: '/work/edapp/screen-1.webp', alt: 'The new Training homescreen with paths and up next', kind: 'phone' },
       { src: '/work/edapp/screen-2.webp', alt: 'A path opened, with its lessons and a resume button', kind: 'phone' },
-      { src: '/work/edapp/screen-3.webp', alt: 'In progress, up next and completed rows', kind: 'phone' },
       { src: '/work/edapp/screen-4.webp', alt: 'A lesson cover ready to start', kind: 'phone' },
+      { src: '/work/edapp/unitar-courses.webp', alt: 'UNITAR’s Addressing Global Challenges courses in the EdApp library', kind: 'wide' },
+      { src: '/work/edapp/unitar-educateall.webp', alt: 'Join us to #educateall, a global initiative of EdApp and UNITAR', kind: 'wide' },
     ],
   },
 }
@@ -95,7 +100,7 @@ export default function ProductPage({ slug }: { slug: string }) {
       <div className="pdp">
         <div className="pdp-gallery">
           {p.images.map((im) => (
-            <figure key={im.src} className={`pdp-shot ${im.kind === 'phone' ? 'is-phone' : ''} ${im.kind === 'cap' ? 'pdp-shot-capwide' : ''}`}>
+            <figure key={im.src} className={`pdp-shot ${im.kind === 'phone' ? 'is-phone' : ''} ${im.kind === 'cap' ? 'pdp-shot-capwide' : ''} ${im.kind === 'wide' ? 'pdp-shot-wide' : ''} ${im.kind === 'photo' ? 'pdp-shot-photo' : ''}`}>
               <img src={im.src} alt={im.alt} loading="lazy" />
             </figure>
           ))}
@@ -135,6 +140,9 @@ export default function ProductPage({ slug }: { slug: string }) {
                   <p className="pdp-group-t">{group}</p>
                   <ul className="pdp-list">{items.map((w) => <li key={w}>{w}</li>)}</ul>
                 </div>
+              ))}
+              {p.links?.map(([label, href]) => (
+                <p key={href} className="pdp-ext"><a href={href} target="_blank" rel="noreferrer">{label} ↗</a></p>
               ))}
             </Panel>
             <Panel title="Highlights">

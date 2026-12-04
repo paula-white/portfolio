@@ -363,3 +363,10 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .pdp-ref { padding-bottom: 16px; border-bottom: 1px solid var(--sx-line); }
 .pdp-group + .pdp-group { margin-top: 16px; }
 .pdp-group-t { margin: 0 0 8px !important; font: 600 11px var(--sx-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--sx-muted); }
+/* Full-width finished artwork, shown whole */
+.pdp-shot-wide { grid-column: 1 / -1; aspect-ratio: auto; background: none; display: block; }
+.pdp-shot-wide img { position: static !important; display: block; width: 100% !important; height: auto !important; max-width: none !important; max-height: none !important; margin: 0; }
+/* A photo that fills its tile */
+.pdp-shot-photo img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; }
+.pdp-ext { margin: 16px 0 0 !important; font: 500 13px var(--sx-sans); }
+.pdp-ext a { text-decoration: underline; text-underline-offset: 3px; }
