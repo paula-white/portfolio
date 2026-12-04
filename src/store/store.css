@@ -361,3 +361,5 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
 .pdp-ref q { font-size: 19px; line-height: 1.45; }
 .pdp-ref .pdp-who b { color: var(--sx-ink); font-weight: 600; }
 .pdp-ref { padding-bottom: 16px; border-bottom: 1px solid var(--sx-line); }
+.pdp-group + .pdp-group { margin-top: 16px; }
+.pdp-group-t { margin: 0 0 8px !important; font: 600 11px var(--sx-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--sx-muted); }

@@ -12,7 +12,8 @@ type Product = {
   slug: string; name: string; when: string; sub: string; colour: Colour; colourName: string; print: ReactNode
   facts: [string, string][]
   hats: string[]
-  worked: string[]
+  worked: [string, string[]][]
+  intro?: string
   highlights: string[]
   reviews: string[]
   reference?: { quote: string; name: string; role: string }
@@ -21,24 +22,29 @@ type Product = {
 
 export const PRODUCTS: Record<string, Product> = {
   edapp: {
-    slug: 'edapp', name: 'The EdApp Cap', when: '2017–22', sub: 'Helping learners find what to learn next', colour: 'charcoal', colourName: 'Washed denim, light blue embroidery',
+    slug: 'edapp', name: 'The EdApp Cap', when: '2017–22', sub: 'Scaling a product, from startup to acquisition', colour: 'charcoal', colourName: 'Washed denim, light blue embroidery',
     print: <g className="px"><text y="0" textAnchor="middle" className="px-mid">200K+</text><text y="34" textAnchor="middle" className="px-small">LEARNERS A MONTH</text></g>,
+    intro: 'I joined EdApp as its second designer, reporting directly to the founder and helping build his vision. Over five years I designed across the whole product, admin and learner, mobile and web, and the brand around it, as it grew to 200K+ monthly learners and was acquired by SafetyCulture.',
     facts: [
-      ['Role', 'Senior product designer, sole mobile designer for five years'],
+      ['Role', 'Designer No. 2, reporting directly to the founder'],
+      ['Scope', 'Admin and learner experiences, mobile and web'],
       ['Scale', '200K+ monthly learners in 90+ countries'],
-      ['Team', 'Product manager, engineering lead'],
       ['Outcome', 'Acquired by SafetyCulture'],
     ],
     hats: ['research', 'design', 'build', 'ship'],
     worked: [
-      'The learner app, end to end',
-      'Sign-up, log-in and branded registration',
-      'The learner homescreen: paths, up next and continue learning',
-      'Brain Boost and Rapid Refresh quizzes',
-      'Gamification: achievements and leaderboards',
-      'Learning paths and course banners',
-      'The EdApp brand and edapp.com',
-      'Sales and investor decks, through to acquisition',
+      ['Product', [
+        'Admin and learner experiences, across mobile and web',
+        'Onboarding, log-in and first-time experiences for every role',
+        'New features from idea to launch: gamification, learning paths, course banners, Brain Boost and Rapid Refresh quizzes',
+        'The learner homescreen overhaul',
+      ]],
+      ['Brand and growth', [
+        'The EdApp brand',
+        'Designed and built edapp.com',
+        'Investor decks, through to acquisition',
+        'Customer pitches and sales decks',
+      ]],
     ],
     highlights: [
       'Sole mobile designer for five years',
@@ -100,6 +106,7 @@ export default function ProductPage({ slug }: { slug: string }) {
           <h1 className="pdp-name">{p.name}</h1>
           <p className="pdp-price">{p.when}</p>
           <p className="pdp-sub">{p.sub}</p>
+          {p.intro && <p className="pdp-desc">{p.intro}</p>}
 
           <p className="pdp-label">Colour: {p.colourName}</p>
           <dl className="pdp-facts">
@@ -124,7 +131,12 @@ export default function ProductPage({ slug }: { slug: string }) {
 
           <div className="pdp-panels">
             <Panel title="What I worked on" open>
-              <ul className="pdp-list">{p.worked.map((w) => <li key={w}>{w}</li>)}</ul>
+              {p.worked.map(([group, items]) => (
+                <div key={group} className="pdp-group">
+                  <p className="pdp-group-t">{group}</p>
+                  <ul className="pdp-list">{items.map((w) => <li key={w}>{w}</li>)}</ul>
+                </div>
+              ))}
             </Panel>
             <Panel title="Highlights">
               <ul className="pdp-list">{p.highlights.map((w) => <li key={w}>{w}</li>)}</ul>
