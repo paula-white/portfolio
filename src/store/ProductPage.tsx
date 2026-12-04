@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Colour } from './Garments'
 import { HATS } from './hats'
 import { ISSUES, Cover } from './Issue'
+import { useReveal } from './reveal'
 
 /*
  * A project as a product page: an overview of what I worked on there over the years, not a single case study.
@@ -108,6 +109,7 @@ export function Panel({ title, children, open = false }: { title: string; childr
 
 export default function ProductPage({ slug }: { slug: string }) {
   const p = PRODUCTS[slug]
+  useReveal('.pdp-strip-cell, .pdp-shot-issue')
   return (
     <div className="sx-pdp">
       <nav className="pdp-crumbs" aria-label="Breadcrumb">
