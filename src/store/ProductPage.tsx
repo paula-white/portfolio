@@ -109,7 +109,7 @@ export function Panel({ title, children, open = false }: { title: string; childr
 
 export default function ProductPage({ slug }: { slug: string }) {
   const p = PRODUCTS[slug]
-  useReveal('.pdp-strip-cell, .pdp-shot-issue')
+  useReveal('.pdp-strip-cell')
   return (
     <div className="sx-pdp">
       <nav className="pdp-crumbs" aria-label="Breadcrumb">
