@@ -131,7 +131,7 @@ export default function ProductPage({ slug }: { slug: string }) {
           </div>
 
           <a className="pdp-cta" href={`mailto:paula-white@hotmail.com?subject=${encodeURIComponent(`About ${p.name.replace(/^The | Cap$/g, '')}`)}`}>Ask me about this project</a>
-          <p className="pdp-note">Full walkthrough available on request.</p>
+          <p className="pdp-note">The full story is made to order. Just ask.</p>
 
           <div className="pdp-panels">
             <Panel title="What I worked on" open>
