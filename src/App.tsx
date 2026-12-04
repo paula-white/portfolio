@@ -6,6 +6,7 @@ import StoreFooter from './store/StoreFooter'
 import StoreHome from './store/StoreHome'
 import ProductPage from './store/ProductPage'
 import HatPage from './store/HatPage'
+import IssuePage from './store/IssuePage'
 import './store/store.css'
 
 /*
@@ -49,6 +50,7 @@ export default function App() {
             <Route path="/work/sc-training" element={preview(<ScTraining />)} />
             <Route path="/hats/:slug" element={<HatPage />} />
             <Route path="/work/edapp" element={<ProductPage slug="edapp" />} />
+            <Route path="/journal/edapp" element={<IssuePage slug="edapp" />} />
             <Route path="*" element={<ComingSoon title="Lost the thread" line="This page doesn’t exist." />} />
           </Routes>
           </Suspense>
