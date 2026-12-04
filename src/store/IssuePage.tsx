@@ -8,6 +8,9 @@ import { PRODUCTS } from './ProductPage'
  */
 export const MASTHEAD = 'Many Hats'
 
+// EdApp customers during 2017–22 (from Paula). Australian Open left out: that was SC Training.
+const USED_BY = ['Coca-Cola', 'Gucci', 'Pernod Ricard', 'Merivale']
+
 export type Issue = {
   slug: string; no: string; name: string; when: string
   cover?: string; coverPos?: string
@@ -69,6 +72,10 @@ export default function IssuePage({ slug }: { slug: string }) {
           <dl className="mg-facts">
             {p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
+          <div className="mg-used">
+            <p className="mg-label">Used by teams at</p>
+            <p className="mg-used-names">{USED_BY.join(' · ')}</p>
+          </div>
           <div className="mg-contents">
             <p className="mg-label">In this issue</p>
             <ol>

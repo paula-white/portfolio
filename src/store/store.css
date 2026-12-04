@@ -458,3 +458,5 @@ html:has(.sx), body:has(.sx) { background: #FFFFFF !important; }
   .mg-pair { grid-template-columns: 1fr; }
   .mg-phones { gap: 8px; }
 }
+.mg-used { margin: 0 0 36px; }
+.mg-used-names { margin: 0; font: 400 clamp(20px, 1.8vw, 26px)/1.35 var(--sx-serif); letter-spacing: -.005em; }
