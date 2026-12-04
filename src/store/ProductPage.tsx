@@ -56,11 +56,7 @@ export const PRODUCTS: Record<string, Product> = {
       quote: 'Collaborating with Paula is always a seamless experience. She takes her time to immerse herself in the product’s purpose, target audience, and requirements, designing solutions that not only meet but often exceed expectations. Paula consistently demonstrates a keen sense of empathy for end users, ensuring that every design decision is rooted in providing real value.',
       name: 'Matt Kot', role: 'Senior Software Engineering Manager, EdApp',
     },
-    reviews: [
-      'Love it, it’s much easier to identify mandatory training.',
-      'Really nice to see what is due and coming soon. Love the transitions and carousel.',
-      'It’s great. Logical and uncluttered. Good overview. I like the look and feel.',
-    ],
+    reviews: [],
     images: [
       { src: '/caps/edapp-front.webp', alt: 'The EdApp Cap, front', kind: 'cap' },
       { src: '/caps/edapp-side.webp', alt: 'The EdApp Cap, side', kind: 'cap' },
