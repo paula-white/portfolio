@@ -15,6 +15,7 @@ type Product = {
   worked: string[]
   highlights: string[]
   reviews: string[]
+  reference?: { quote: string; name: string; role: string }
   images: { src: string; alt: string; kind?: 'phone' | 'cap' }[]
 }
 
@@ -45,6 +46,10 @@ export const PRODUCTS: Record<string, Product> = {
       'Homescreen overhaul tested behind a feature flag with 50+ accounts, then rolled out in stages',
       'Helped take EdApp through to acquisition by SafetyCulture',
     ],
+    reference: {
+      quote: 'Collaborating with Paula is always a seamless experience. She takes her time to immerse herself in the product’s purpose, target audience, and requirements, designing solutions that not only meet but often exceed expectations. Paula consistently demonstrates a keen sense of empathy for end users, ensuring that every design decision is rooted in providing real value.',
+      name: 'Matt Kot', role: 'Senior Software Engineering Manager, EdApp',
+    },
     reviews: [
       'Love it, it’s much easier to identify mandatory training.',
       'Really nice to see what is due and coming soon. Love the transitions and carousel.',
@@ -124,8 +129,11 @@ export default function ProductPage({ slug }: { slug: string }) {
             <Panel title="Highlights">
               <ul className="pdp-list">{p.highlights.map((w) => <li key={w}>{w}</li>)}</ul>
             </Panel>
-            <Panel title={`Reviews (${p.reviews.length})`}>
+            <Panel title={`Reviews (${p.reviews.length + (p.reference ? 1 : 0)})`} open={!!p.reference}>
               <ul className="pdp-reviews">
+                {p.reference && (
+                  <li className="pdp-ref"><q>{p.reference.quote}</q><span className="pdp-who"><b>{p.reference.name}</b>, {p.reference.role}</span></li>
+                )}
                 {p.reviews.map((r) => <li key={r}><q>{r}</q><span className="pdp-who">Customer, during testing</span></li>)}
               </ul>
             </Panel>
