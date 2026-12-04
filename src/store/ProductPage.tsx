@@ -47,6 +47,7 @@ export const PRODUCTS: Record<string, Product> = {
         'Customer pitches and sales decks',
         'Branding the library’s courses, with UNITAR and instructional designers',
         'Press images for the UNITAR partnership',
+        'App Store and Google Play images',
       ]],
     ],
     highlights: [
